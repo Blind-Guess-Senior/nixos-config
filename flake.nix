@@ -2,15 +2,17 @@
   description = "Blind Guess Senior's Nix configuration";
 
   inputs = {
-    # ======= core inputs =======
+    # ======= core inputs ======= #
     # This is pointing to an unstable release.
     # If you prefer a stable release instead, you can this to the latest number shown here: https://nixos.org/download
     # i.e. nixos-24.11
     # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    home-manager.url = "github:nix-community/home-manager";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nur = {
       url = "github:nix-community/NUR";
@@ -22,15 +24,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # ======= dev inputs =======
+    # ======= dev inputs ======= #
     nix-jetbrains-plugins.url = "git+https://github.com/nix-community/nix-jetbrains-plugins";
     nix-vscode-extensions.url = "git+https://github.com/nix-community/nix-vscode-extensions";
 
-    # ======= extra lib inputs =======
+    # ======= extra lib inputs ======= #
     dwproton.url = "github:imaviso/dwproton-flake";
 
-    # ======= extra package inputs =======
-    deepseek-harness.url = "github:moraxyc/deepseek-harness.nix";
+    # ======= extra package inputs ======= #
+    # deepseek-harness.url = "github:moraxyc/deepseek-harness.nix";
     claude-code-packed.url = "github:sadjow/claude-code-nix";
 
     blind-guess-senior-nix-packages = {
@@ -38,7 +40,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # ======= extra services =======
+    # ======= extra service inputs ======= #
     # nix-minecraft.url = "github:Infinidoge/nix-minecraft";
   };
 
@@ -131,7 +133,7 @@
               nixpkgs.overlays = [
                 nix-vscode-extensions.overlays.default
 
-                inputs.deepseek-harness.overlays.default
+                # inputs.deepseek-harness.overlays.default
 
                 blind-guess-senior-nix-packages.overlays.full
               ];

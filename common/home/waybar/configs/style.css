@@ -49,17 +49,18 @@ window#waybar {
 
 #media {
     margin-left: 0;
-    min-width: 375px;
+    min-width: 400px;
     color: #beebee;
 }
 
 #custom-media-scroll {
     padding: 0 6px 0 4px;
     color: #beebee;
+    font-size: 14px;
 }
 
 #custom-media-scroll.scrolling {
-    min-width: 155px;
+    min-width: 375px;
 }
 
 #custom-media-scroll.paused {

@@ -31,6 +31,10 @@ in
     storage = {
       downloadSongWithLyric = true;
       fileNameTpl = "{{.SongName}} - {{.SongArtists}}.{{.FileExt}}";
+
+      cache = {
+        limit = 10240;
+      };
     };
 
     player = {

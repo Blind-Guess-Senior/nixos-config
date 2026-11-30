@@ -7,7 +7,7 @@ import subprocess
 import time
 import unicodedata
 
-MAX_UNITS = 50.0
+MAX_UNITS = 48.0
 TICK = 0.28
 LOOKAHEAD = 0.15
 LRC_REFRESH_TICKS = 4
