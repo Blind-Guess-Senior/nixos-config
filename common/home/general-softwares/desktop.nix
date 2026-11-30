@@ -11,6 +11,7 @@
     ## Document Processing
     pandoc
     obsidian
+    kdePackages.okular
 
     # Network
     ## Utilitis
