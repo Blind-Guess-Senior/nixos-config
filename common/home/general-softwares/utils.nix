@@ -8,5 +8,6 @@
     p7zip
     sops
     jq # JSON processer
+    just # Command runner
   ];
 }

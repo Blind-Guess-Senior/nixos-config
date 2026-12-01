@@ -1,20 +1,10 @@
-{ ... }:
+{ config, ... }:
 
+let
+  makoPath = "/etc/nixos/common/home/mako/config";
+in
 {
-  services.mako = {
-    enable = true;
+  services.mako.enable = true;
 
-    settings = {
-      "max-history" = 20;
-      "max-visible" = 7;
-
-      "default-timeout" = 3500;
-      "urgency=critical" = {
-        "default-timeout" = 0;
-      };
-      "actionable=true" = {
-        default-timeout = 7500;
-      };
-    };
-  };
+  xdg.configFile."mako/config".source = config.lib.file.mkOutOfStoreSymlink makoPath;
 }
