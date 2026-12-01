@@ -33,13 +33,13 @@ pkgs.mkShell {
       cargo-edit
       rustfmt
       bacon
-      treefmt
       clippy
       rust-analyzer
 
       clang
 
       pkg-config
+      treefmt
       openssl
       git
     ])

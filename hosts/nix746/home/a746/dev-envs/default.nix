@@ -5,6 +5,8 @@
 
   custom-env = {
     devEnvs = {
+      "go-dev" = "go-pure";
+
       "rust-dev" = "rust";
     };
 
