@@ -30,5 +30,7 @@
     ./lutris-coverup
     ./sops-nix
     ./vscode
+
+    ./dev-envs
   ];
 }

@@ -71,8 +71,31 @@
         // {
           hostinfo = hostinfoes.${host};
         };
+
+      devOverlays = [
+        nix-vscode-extensions.overlays.default
+      ];
+
+      envSystems = [
+        "x86_64-linux"
+      ];
+
+      forallEnvSystems = nixpkgs.lib.genAttrs envSystems;
     in
     {
+      devShells = forallEnvSystems (
+        system:
+        import ./common/dev-envs/default.nix {
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = devOverlays;
+            config = {
+              allowUnfree = true;
+            };
+          };
+        }
+      );
+
       nixosConfigurations = {
         "${settings.htpcHostName}" = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
@@ -118,7 +141,6 @@
         };
 
         "${settings.laptopHostName}" = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
           specialArgs = argumentsWithHostinfo settings.laptopHostName;
 
           modules = [
