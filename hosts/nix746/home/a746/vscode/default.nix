@@ -19,10 +19,8 @@
 
       # About Language
       ## Programming Language
-      # ms-vscode.cpptools
-      rust-lang.rust-analyzer
-      # ocamllabs.ocaml-platform
       jnoortheen.nix-ide
+      sumneko.lua
       ## Mark & Document Language
       yzhang.markdown-all-in-one
       james-yu.latex-workshop
