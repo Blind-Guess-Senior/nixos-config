@@ -8,5 +8,8 @@
     libcxx.dev
     ## OCaml
     ocamlPackages.ocaml-lsp
+
+    # Libs
+    glib
   ];
 }
