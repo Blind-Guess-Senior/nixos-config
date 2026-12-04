@@ -32,7 +32,17 @@
     networkmanagerapplet
     ringboard-wayland
 
-    kdePackages.dolphin
+    (kdePackages.dolphin.overrideAttrs (old: {
+      qtWrapperArgs = (old.qtWrapperArgs or [ ]) ++ [
+        "--set"
+        "QT_QPA_PLATFORMTHEME"
+        "kde"
+        "--prefix"
+        "QT_PLUGIN_PATH"
+        ":"
+        "${kdePackages.plasma-integration}/${qt6.qtbase.qtPluginPrefix}"
+      ];
+    }))
     kdePackages.filelight
     kdePackages.konsole # for dolphin
     alacritty
