@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -48,4 +48,7 @@
   programs.gamemode.enable = true;
 
   services.playerctld.enable = true;
+
+  services.udisks2.enable = true;
+  services.udev.packages = [ pkgs.libmtp ];
 }
