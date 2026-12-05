@@ -11,18 +11,19 @@
       "blind-guess-senior.cc" = {
         forceSSL = false;
         enableACME = false;
-        # locations."/" = {
-        #   extraConfig = ''
-        #     proxy_set_header X-Forwarded-Proto https;
-        #     return 301 https://doc.blind-guess-senior.cc;
-        #   '';
-        # };
+        locations."/" = {
+          extraConfig = ''
+            proxy_set_header X-Forwarded-Proto https;
+            return 301 https://www.blind-guess-senior.cc;
+          '';
+        };
       };
       "bt.blind-guess-senior.cc" = {
         forceSSL = false;
         enableACME = false;
         locations."/" = {
           proxyPass = "http://127.0.0.1:8080/";
+          proxyWebsockets = true;
           extraConfig = ''
             proxy_set_header X-Forwarded-Proto https;
             proxy_set_header X-Forwarded-Port 443;
@@ -34,6 +35,7 @@
         enableACME = false;
         locations."/" = {
           proxyPass = "http://127.0.0.1:7920/";
+          proxyWebsockets = true;
           extraConfig = ''
             client_max_body_size 50m;
             client_body_timeout 300s;
@@ -48,6 +50,7 @@
         enableACME = false;
         locations."/" = {
           proxyPass = "http://127.0.0.1:8083/";
+          proxyWebsockets = true;
           extraConfig = ''
             proxy_set_header X-Forwarded-Proto https;
             proxy_set_header X-Forwarded-Port 443;
@@ -60,6 +63,7 @@
         enableACME = false;
         locations."/" = {
           proxyPass = "http://127.0.0.1:8081/";
+          proxyWebsockets = true;
           extraConfig = ''
             proxy_set_header X-Forwarded-Proto https;
             proxy_set_header X-Forwarded-Port 443;
@@ -71,6 +75,7 @@
         enableACME = false;
         locations."/" = {
           proxyPass = "http://127.0.0.1:8084/";
+          proxyWebsockets = true;
           extraConfig = ''
             proxy_set_header X-Forwarded-Proto https;
             proxy_set_header X-Forwarded-Port 443;
@@ -93,6 +98,7 @@
         enableACME = false;
         root = "/srv/www/oneday";
         locations."/" = {
+          proxyWebsockets = true;
           tryFiles = "$uri $uri/ =404";
         };
       };
@@ -101,6 +107,7 @@
         enableACME = false;
         root = "/srv/www/blind-guess-senior.cc";
         locations."/" = {
+          proxyWebsockets = true;
           tryFiles = "$uri $uri/ =404";
         };
       };
