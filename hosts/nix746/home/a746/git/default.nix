@@ -1,6 +1,4 @@
-{
-  ...
-}:
+{ ... }:
 
 {
   programs.git = {
@@ -19,6 +17,10 @@
       };
       tag = {
         gpgSign = true;
+      };
+
+      credential = {
+        helper = "cache --timeout=36000";
       };
 
       safe = {
