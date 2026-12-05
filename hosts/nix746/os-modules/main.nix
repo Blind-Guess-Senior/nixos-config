@@ -30,6 +30,7 @@
     ../../../common/os/openssh
     ../../../common/os/printing
     ../../../common/os/sops-nix
+    ../../../common/os/tailscale
 
     ./bluetooth
     ./clamav

@@ -22,6 +22,7 @@
     ../../../common/os/pipewire
     ../../../common/os/postgresql
     ../../../common/os/sops-nix
+    ../../../common/os/tailscale
 
     ./cloudflare-ddns
     ./cloudflared
