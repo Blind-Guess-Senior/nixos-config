@@ -21,6 +21,7 @@
     ../../../common/os/openssh
     ../../../common/os/pipewire
     ../../../common/os/postgresql
+    ../../../common/os/radicale
     ../../../common/os/sops-nix
     ../../../common/os/tailscale
 

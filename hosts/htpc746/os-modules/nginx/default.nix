@@ -92,6 +92,19 @@
           client_max_body_size 64M;
         '';
       };
+      "pim.blind-guess-senior.cc" = {
+        forceSSL = false;
+        enableACME = false;
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:8085/";
+          proxyWebsockets = true;
+          extraConfig = ''
+            proxy_set_header X-Forwarded-Proto https;
+            proxy_set_header X-Forwarded-Port 443;
+            proxy_set_header Host $host;
+          '';
+        };
+      };
 
       "oneday.blind-guess-senior.cc" = {
         forceSSL = false;
