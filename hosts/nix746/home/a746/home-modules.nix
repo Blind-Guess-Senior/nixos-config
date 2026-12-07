@@ -22,6 +22,7 @@
     ../../../../common/home/lutris
     ../../../../common/home/nvim
 
+    ./antigravity
     ./cc-switch
     ./git
     ./jetbrains-rider
