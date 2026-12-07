@@ -25,12 +25,12 @@
   };
 
   home.packages = with pkgs; [
-    pwvucontrol
-    playerctl
+    pwvucontrol # Sound control
+    playerctl # Media play control
     brightnessctl
     kdePackages.systemsettings
-    networkmanagerapplet
-    ringboard-wayland
+    networkmanagerapplet # Used for remember wifi passwd
+    ringboard-wayland # clipboard
 
     (kdePackages.dolphin.overrideAttrs (old: {
       qtWrapperArgs = (old.qtWrapperArgs or [ ]) ++ [
@@ -42,11 +42,11 @@
         ":"
         "${kdePackages.plasma-integration}/${qt6.qtbase.qtPluginPrefix}"
       ];
-    }))
-    kdePackages.filelight
+    })) # Dolphin losses icons
+    kdePackages.filelight # disk usage
     kdePackages.konsole # for dolphin
-    alacritty
+    alacritty # Shell
 
-    kdePackages.ark
+    kdePackages.ark # Compress gui
   ];
 }

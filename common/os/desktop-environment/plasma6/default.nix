@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   # TODO: move to user space
@@ -11,4 +11,8 @@
   programs.kde-pim = lib.mkOverride 500 {
     enable = false;
   };
+
+  environment.systemPackages = with pkgs; [
+    kdePackages.sddm-kcm
+  ];
 }

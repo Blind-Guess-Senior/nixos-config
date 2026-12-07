@@ -16,5 +16,8 @@
     ## AI Agents
     # claude-code
     codex
+
+    # Other Tools
+    gh
   ];
 }
