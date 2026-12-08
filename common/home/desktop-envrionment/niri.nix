@@ -4,7 +4,7 @@
   imports = [
     (utils.importWayland {
       compositor = "niri";
-      portal = "niri-kde-mix";
+      portal = "niri-mix";
     })
 
     ../../../common/home/ghostty

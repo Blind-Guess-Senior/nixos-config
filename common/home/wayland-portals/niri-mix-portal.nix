@@ -30,6 +30,7 @@ in
       "org.freedesktop.impl.portal.Access" = "gtk";
       "org.freedesktop.impl.portal.Notification" = "gtk";
       "org.freedesktop.impl.portal.FileChooser" = "kde";
+      "org.freedesktop.impl.portal.AppChooser" = "gtk";
       "org.freedesktop.impl.portal.Secret" = "oo7-portal";
     };
   };

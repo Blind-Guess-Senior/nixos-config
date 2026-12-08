@@ -1,0 +1,9 @@
+window-rule {
+    match app-id="^org.gnome.gitlab.somas.Apostrophe$"
+    default-column-width { proportion 0.4; }
+}
+
+window-rule {
+    match app-id="^org.gnome.TextEditor$"
+    default-column-width { proportion 0.4; }
+}
