@@ -1,7 +1,7 @@
 { config, ... }:
 
 let
-  nvimPath = "/etc/nixos/common/home/nvim/configs";
+  nvimPath = "/etc/nixos/common/home/neovim/configs";
 in
 {
   programs.neovim = {
