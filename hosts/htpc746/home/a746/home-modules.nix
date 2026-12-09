@@ -8,7 +8,7 @@
 
     ../../../../common/home/fish
     ../../../../common/home/git
-    ../../../../common/home/nvim
+    ../../../../common/home/neovim
 
     ./sops-nix
   ];

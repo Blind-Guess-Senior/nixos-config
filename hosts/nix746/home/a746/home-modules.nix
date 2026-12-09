@@ -20,7 +20,7 @@
     ../../../../common/home/git
     ../../../../common/home/go-musicfox
     ../../../../common/home/lutris
-    ../../../../common/home/nvim
+    ../../../../common/home/neovim
 
     ./antigravity
     ./cc-switch
