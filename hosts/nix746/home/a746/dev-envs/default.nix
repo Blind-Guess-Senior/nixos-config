@@ -5,6 +5,8 @@
 
   custom-env = {
     devEnvs = {
+      "oi-dev" = "cpp-oi";
+
       "go-dev" = "go-pure";
 
       "rust-dev" = "rust";
