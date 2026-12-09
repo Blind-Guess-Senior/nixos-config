@@ -2,13 +2,32 @@
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
 
-include "window-rules/btop.kdl"
-include "window-rules/cc-switch.kdl"
 include "window-rules/firefox.kdl"
 include "window-rules/ringboard.kdl"
 
 include "window-rules/cast-target.kdl"
 include "window-rules/editors.kdl"
+
+window-rule {
+    match app-id="^btop$"
+    default-column-width { proportion 0.6; }
+}
+
+window-rule {
+    match app-id="^cc-switch$"
+
+    default-window-height { proportion 0.75; }
+}
+
+window-rule {
+    match app-id="^org.kde.dolphin$"
+    default-column-width { proportion 0.5; }
+}
+
+window-rule {
+    match app-id="^Alacritty$" is-floating=false
+    default-column-width { proportion 0.5; }
+}
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
