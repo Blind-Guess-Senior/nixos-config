@@ -21,6 +21,7 @@
       ## Programming Language
       jnoortheen.nix-ide
       sumneko.lua
+      johnnymorganz.stylua
       ## Mark & Document Language
       yzhang.markdown-all-in-one
       james-yu.latex-workshop

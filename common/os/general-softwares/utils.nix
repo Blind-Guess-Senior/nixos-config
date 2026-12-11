@@ -21,6 +21,7 @@
     tree
     ripgrep
     lsof
+    file
     ## Compress
     libarchive
     zip
