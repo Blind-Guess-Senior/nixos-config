@@ -15,6 +15,7 @@
     ../../../../common/home/chromium
     # ../../../../common/home/deepseek-harness
     ../../../../common/home/direnv
+    ../../../../common/home/fcitx5
     ../../../../common/home/firefox
     ../../../../common/home/fish
     ../../../../common/home/git

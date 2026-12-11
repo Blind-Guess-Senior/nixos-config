@@ -34,11 +34,11 @@
     ];
     extra-substituters = [
       "https://nix-community.cachix.org"
-      "https://deepseek-harness-nix.cachix.org"
+      # "https://deepseek-harness-nix.cachix.org"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA="
+      # "deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA="
     ];
 
     # GOPROXY for root. e.g. sudo nixos-rebuild switch

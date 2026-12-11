@@ -20,7 +20,6 @@
     ../../../common/os/clamav
     ../../../common/os/clash-verge
     ../../../common/os/envfs
-    ../../../common/os/fcitx5
     ../../../common/os/fonts
     ../../../common/os/git
     ../../../common/os/gnupg
