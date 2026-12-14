@@ -65,26 +65,7 @@
 
   networking.hostName = "lotfun746"; # Define your hostname.
 
-  # Configure network connections interactively with nmcli or nmtui.
-  # rtl8xxxu reports ff:ff:ff:ff:ff:ff on this adapter. Set a usable MAC before NetworkManager.
-  systemd.network.links."10-rtl8188eu" = {
-    matchConfig = {
-      Driver = "rtl8xxxu";
-      Property = "ID_VENDOR_ID=0bda ID_MODEL_ID=8179 ID_SERIAL_SHORT=00E04C8188FF";
-    };
-    linkConfig = {
-      MACAddressPolicy = "none";
-      MACAddress = "02:11:22:33:44:59";
-      NamePolicy = "keep kernel database onboard slot path";
-      AlternativeNamesPolicy = "database onboard slot path mac";
-    };
-  };
-
   networking.networkmanager.enable = true;
-  networking.networkmanager.wifi = {
-    scanRandMacAddress = false;
-    macAddress = "preserve";
-  };
 
   # Set your time zone.
   time.timeZone = "Asia/Shanghai";
