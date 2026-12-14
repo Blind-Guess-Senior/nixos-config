@@ -188,6 +188,42 @@
             }
           ];
         };
+
+        "${settings.lotfunHostName}" = nixpkgs.lib.nixosSystem {
+          specialArgs = argumentsWithHostinfo settings.lotfunHostName;
+
+          modules = [
+            ./hosts/${settings.lotfunHostName}/configuration.nix
+            ./hosts/${settings.lotfunHostName}/os-modules/main.nix
+
+            {
+              nix.settings.nix-path = [ "nixpkgs=${inputs.nixpkgs}" ];
+            }
+
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.extraSpecialArgs = homeArguments;
+              home-manager.backupFileExtension = "hm-backup";
+              home-manager.overwriteBackup = true;
+
+              home-manager.sharedModules = [
+                sops-nix.homeModules.default
+              ];
+
+              home-manager.users = {
+                a746 = {
+                  imports = [
+                    ./hosts/${settings.lotfunHostName}/home/a746/home.nix
+                  ];
+                };
+              };
+            }
+
+            sops-nix.nixosModules.sops
+          ];
+        };
       };
     };
 }

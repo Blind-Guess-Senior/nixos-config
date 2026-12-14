@@ -8,5 +8,8 @@
   laptopHostName = "nix746";
   laptopSystem = "x86_64-linux";
 
-  email = "Blind-Guess-Senior@outlook.com";
+  lotfunHostName = "lotfun746";
+  lotfunSystem = "x86_64-linux";
+
+  email = "Blind-Guess-Senior@blind-guess-senior.cc";
 }
