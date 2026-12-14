@@ -14,7 +14,6 @@
       ms-vscode.remote-explorer
 
       # About Utilities
-      eamodio.gitlens
       mkhl.direnv
 
       # About Language

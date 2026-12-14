@@ -8,6 +8,7 @@
 
     # Network Utils
     wget
+    git
     nfs-utils
     ndisc6
     tcpdump
