@@ -6,5 +6,7 @@
 
   go-pure = import ./go/pure { inherit pkgs; };
 
+  godot-cpp = import ./godot/godot-cpp { inherit pkgs; };
+
   rust = import ./rust { inherit pkgs; };
 }

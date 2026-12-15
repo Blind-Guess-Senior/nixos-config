@@ -9,6 +9,8 @@
 
       "go-dev" = "go-pure";
 
+      "godot-dev" = "godot-cpp";
+
       "rust-dev" = "rust";
     };
 

@@ -26,6 +26,7 @@
     ./antigravity
     ./cc-switch
     ./git
+    ./godot
     ./jetbrains-rider
     ./jetbrains-webstorm
     ./lutris
