@@ -16,6 +16,9 @@
     ../../../common/os/display-manager/sddm
     # ../../../common/os/desktop-environment/plasma6
 
+    ../../../common/os/nix-ld/libraries/gaming.nix
+    ../../../common/os/nix-ld/libraries/X11.nix
+
     ../../../common/os/bluetooth
     ../../../common/os/clamav
     ../../../common/os/clash-verge
@@ -24,7 +27,6 @@
     ../../../common/os/git
     ../../../common/os/gnupg
     ../../../common/os/kmscon
-    ../../../common/os/nix-ld
     ../../../common/os/oo7
     ../../../common/os/openssh
     ../../../common/os/printing
@@ -43,9 +45,6 @@
 
     ./os-dev.nix
   ];
-
-  # Enable nix-ld
-  programs.nix-ld.enable = true;
 
   programs.gamemode.enable = true;
 

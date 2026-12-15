@@ -10,6 +10,10 @@
     ../../../common/os/display-manager/sddm
     ../../../common/os/desktop-environment/plasma6
 
+    ../../../common/os/nix-ld/libraries/desktop.nix
+    ../../../common/os/nix-ld/libraries/graphics.nix
+    ../../../common/os/nix-ld/libraries/multimedia.nix
+
     ../../../common/os/clamav
     ../../../common/os/calibre-web
     ../../../common/os/firefly-iii
@@ -17,7 +21,6 @@
     ../../../common/os/forgejo
     ../../../common/os/git
     ../../../common/os/hedgedoc
-    ../../../common/os/nix-ld
     ../../../common/os/openssh
     ../../../common/os/pipewire
     ../../../common/os/postgresql
@@ -40,7 +43,4 @@
     ./transmission
     ./webhook
   ];
-
-  # Enable nix-ld
-  programs.nix-ld.enable = true;
 }
