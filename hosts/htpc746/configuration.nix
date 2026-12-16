@@ -9,9 +9,9 @@
   ...
 }:
 
-let 
+let
   sshKeys = import ../../common/ssh-keys;
-in 
+in
 {
   imports = [
     # Include the results of the hardware scan.

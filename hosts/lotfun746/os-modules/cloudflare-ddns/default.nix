@@ -19,6 +19,8 @@ let
   webhook = config.services.webhook;
 in
 {
+  imports = [ ../../../../common/os/cloudflare-ddns ];
+
   services.webhook = {
     enable = true;
     ip = "127.0.0.1";
@@ -31,9 +33,6 @@ in
   };
 
   services.cloudflare-ddns = {
-    enable = true;
-    credentialsFile = config.sops.secrets."cloudflare-ddns".path;
-
     domains = [
       "lotfun.blind-guess-senior.cc"
     ];
@@ -41,16 +40,6 @@ in
     provider = {
       ipv4 = "url:http://${webhook.ip}:${toString webhook.port}/${webhook.urlPrefix}/wan-ip";
       ipv6 = "none";
-    };
-
-    updateCron = "@every 5m";
-    proxied = "false";
-    ttl = 1;
-  };
-
-  sops.secrets = {
-    "cloudflare-ddns" = {
-      sopsFile = ../../secrets/host/cloudflare-ddns.yaml;
     };
   };
 

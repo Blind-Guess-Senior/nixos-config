@@ -14,7 +14,7 @@
       "osrepl" = "nix repl -f flake:nixpkgs";
 
       "hsops" =
-        ''sudo env EDITOR=nano SOPS_AGE_KEY="$(sudo ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key)" sops'';
+        ''sudo env EDITOR=nano SOPS_AGE_KEY="$(sudo ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key)" sops''; # sops utils for host usage
     };
 
     plugins = [

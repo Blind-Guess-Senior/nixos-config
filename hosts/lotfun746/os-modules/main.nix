@@ -12,5 +12,7 @@
     ../../../common/os/git
     ../../../common/os/openssh
     ../../../common/os/sops-nix
+
+    ./cloudflare-ddns
   ];
 }
