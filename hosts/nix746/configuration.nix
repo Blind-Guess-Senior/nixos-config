@@ -8,7 +8,9 @@
   pkgs,
   ...
 }:
-
+let
+  sshKeys = import ../../common/ssh-keys;
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -108,11 +110,7 @@
         binutils
       ];
 
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN8CFbi2UyFQo+5E2UNtb8NhZV7BNw9C9/PgJLgLJea6 home-Blind-Guess-Senior@outlook.com"
-
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA/lGlK55+Ydy66jafZmpi8+DXYK1/9BFXU2y56TyH0v Blind-Guess-Senior@outlook.com"
-      ];
+      openssh.authorizedKeys.keyFiles = sshKeys.a746;
     };
   };
 

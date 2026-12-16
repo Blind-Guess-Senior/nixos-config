@@ -9,6 +9,9 @@
   ...
 }:
 
+let 
+  sshKeys = import ../../common/ssh-keys;
+in 
 {
   imports = [
     # Include the results of the hardware scan.
@@ -106,13 +109,7 @@
 
       linger = true;
 
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN8CFbi2UyFQo+5E2UNtb8NhZV7BNw9C9/PgJLgLJea6 home-Blind-Guess-Senior@outlook.com"
-
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMvdXT17F99RX7tRcqLhPooTCX7gSuo37CBiOoIEHHLF nix746 Blind-Guess-Senior@outlook.com"
-
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA/lGlK55+Ydy66jafZmpi8+DXYK1/9BFXU2y56TyH0v Blind-Guess-Senior@outlook.com"
-      ];
+      openssh.authorizedKeys.keyFiles = sshKeys.a746;
     };
 
     Pale = {
@@ -127,9 +124,7 @@
       ];
       packages = with pkgs; [ ];
 
-      openssh.authorizedKeys.keys = [
-        "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDt2+/loNXw71+pPbeOTn0ItYaBZl5jwwr6sqw53iDYuE+hgY38rS7JGcreDsj4GdZW1soCVboUHNcbAC4RBz/kRIcU5jEWfeck80wuXYJkFBa8ktOW46nnyT80i/tqKh2ZhmaT0kGfX9ty7xL/obcDghY7WhIgEdhE+T92bK2t4dMSZO5H4z7foemp/FV8U5mCarCIyVECFwv6gdDjPYmb6h8poxCYPPR0tQv3+jVCsVXCiTZ+9oh0ehf6E/m6a73qqbagdGdSemyMLPOsqHDUwoMsgvdm8phB/VvCmXhtEnUWb6gtfeU7u4f+LaOwXHP+NrwuiAi6EdFYfAM/y6UNeMmf1molqvVuLXYD3J33udFolz2oiCsn394/bIHRwdfl5GpyHbV7RCEHAz2zstg2D/gnei4IY3Wj4q33XtmKbYB2Ob/Kk9gb5P32BYPR8/HoL1jEuBHfFGpTEv8kY7LLNng39goMn3yezrPF85tbxsogzqncsEXiT50US1VqKLk= pale_knight_yq@163.com"
-      ];
+      openssh.authorizedKeys.keyFiles = sshKeys.Pale;
     };
 
     eastcloud = {
@@ -144,9 +139,7 @@
       ];
       packages = with pkgs; [ ];
 
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF+dzg9Ut0Kfnxhj4YE9BPJ55dMjxF3fK789fhZER+p9 macbook"
-      ];
+      openssh.authorizedKeys.keyFiles = sshKeys.eastcloud;
     };
   };
 
