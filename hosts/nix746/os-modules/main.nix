@@ -41,8 +41,6 @@
     ./postgresql
     ./sddm
 
-    ./feilian
-
     ./os-dev.nix
   ];
 
