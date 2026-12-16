@@ -34,6 +34,10 @@
     # ======= extra package inputs ======= #
     # deepseek-harness.url = "github:moraxyc/deepseek-harness.nix";
     claude-code-packed.url = "github:sadjow/claude-code-nix";
+    cc-switch-community-v4package = {
+      url = "github:dahai9/cc-switch-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     blind-guess-senior-nix-packages = {
       url = "github:Blind-Guess-Senior/nix-packages";

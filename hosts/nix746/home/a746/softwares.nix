@@ -19,7 +19,7 @@ let
     unityhub
 
     # AI Agents
-    cc-switch
+    # cc-switch # use community v4.x
     # claude-code
     codex
   ];

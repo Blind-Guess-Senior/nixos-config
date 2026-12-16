@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "cc-switch-community-v4package": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797391626,
+        "narHash": "sha256-VEHfjJUEUjHMt5or+/OOD5UPRNTPIODLs+036ym6CO8=",
+        "owner": "dahai9",
+        "repo": "cc-switch-nix",
+        "rev": "d403d3dd9ff89e2985c4bbb45e790ee6fc2a4353",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dahai9",
+        "repo": "cc-switch-nix",
+        "type": "github"
+      }
+    },
     "claude-code-packed": {
       "inputs": {
         "nixpkgs": "nixpkgs",
@@ -256,6 +276,7 @@
     "root": {
       "inputs": {
         "blind-guess-senior-nix-packages": "blind-guess-senior-nix-packages",
+        "cc-switch-community-v4package": "cc-switch-community-v4package",
         "claude-code-packed": "claude-code-packed",
         "dwproton": "dwproton",
         "home-manager": "home-manager",
