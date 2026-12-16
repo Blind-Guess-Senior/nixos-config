@@ -67,6 +67,10 @@ in
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  boot.kernelParams = [
+    "zswap.enabled=1"
+  ];
+
   networking.hostName = "nix746"; # Define your hostname.
 
   # Set your time zone.

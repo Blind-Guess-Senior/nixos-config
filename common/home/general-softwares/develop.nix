@@ -4,6 +4,7 @@
   home.packages = with pkgs; [
     # General
     tree-sitter
+    binutils
 
     # Runtime & Build Tools
     ## C & C++

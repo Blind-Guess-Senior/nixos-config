@@ -67,7 +67,7 @@ in
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   boot.kernelParams = [
-    "zswap.enable=1"
+    "zswap.enabled=1"
   ];
 
   networking.hostName = "lotfun746"; # Define your hostname.
