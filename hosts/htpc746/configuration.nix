@@ -102,9 +102,6 @@ in
         "media"
       ];
       packages = with pkgs; [
-        p7zip
-        gcc
-        rar
       ];
 
       linger = true;
