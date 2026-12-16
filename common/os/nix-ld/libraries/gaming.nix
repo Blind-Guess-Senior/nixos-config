@@ -27,7 +27,6 @@
     glew_1_10
 
     # Legacy compatibility
-    libpng12
     libidn
 
     # Game runtime
