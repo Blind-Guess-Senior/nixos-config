@@ -11,10 +11,5 @@
     ./home-modules.nix
   ];
 
-  home.packages = with pkgs; [
-    # AI
-    codex
-  ];
-
   home.stateVersion = "26.11";
 }

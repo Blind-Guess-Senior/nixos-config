@@ -54,6 +54,16 @@
     ];
   };
 
+  fileSystems."/data" = {
+    device = "/dev/disk/by-uuid/0be967c8-58de-4d65-ab8f-6676b53e873f";
+    fsType = "btrfs";
+    options = [
+      "subvol=data"
+      "compress=zstd:1"
+      "noatime"
+    ];
+  };
+
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/902D-C44B";
     fsType = "vfat";

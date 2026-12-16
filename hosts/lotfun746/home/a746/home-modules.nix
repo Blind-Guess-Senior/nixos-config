@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./softwares.nix
     ../../../../common/home/general-softwares/utils.nix
 
     ../../../../common/home/fish

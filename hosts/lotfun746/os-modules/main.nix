@@ -8,9 +8,9 @@
 
     ../../../common/os/nix-ld
 
-    # ../../../common/os/fonts
+    ../../../common/os/fonts
     ../../../common/os/git
     ../../../common/os/openssh
-    # ../../../common/os/sops-nix
+    ../../../common/os/sops-nix
   ];
 }
