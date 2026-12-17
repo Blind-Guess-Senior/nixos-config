@@ -13,4 +13,7 @@
     ];
     mimeType = [ "application/x-godot-project" ];
   };
+
+  home.file.".local/share/godot/export_templates".source =
+    "${pkgs.godot_4_7-export-templates-bin}/share/godot/export_templates";
 }
