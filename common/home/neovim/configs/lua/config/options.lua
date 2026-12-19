@@ -1,4 +1,3 @@
-do
   -- Enable faster startup by caching compiled Lua modules
   vim.loader.enable()
 
@@ -33,8 +32,54 @@ do
   vim.o.signcolumn = 'yes'
 
   -- Increase update speed
-  -- vim.o.updatetime = 250
+  vim.o.updatetime = 250
   -- Decrease mapped sequence wait time
-  -- vim.o.timeoutlen = 300
+  vim.o.timeoutlen = 300
 
-end
+  vim.o.splitright = true
+  vim.o.splitbelow = true
+
+  -- Show unvisiable chars
+  vim.o.list = true
+  vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+
+  vim.o.inccommand = 'split'
+
+  vim.o.cursorline = true
+
+  vim.o.scrolloff = 10
+
+  vim.bo.tabstop = 4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  

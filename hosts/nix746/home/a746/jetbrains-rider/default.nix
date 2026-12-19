@@ -21,7 +21,7 @@ let
     # Add any extra libraries you want accessible to Rider here
   ];
 
-  rider = pkgs.jetbrains.rider.overrideAttrs (attrs: {
+  rider = pkgs.rider.overrideAttrs (attrs: {
     postFixup = (attrs.postFixup or "") + ''
       # Wrap rider with extra tools and libraries
       mv $out/bin/rider $out/bin/.rider-toolless

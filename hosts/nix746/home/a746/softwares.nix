@@ -14,6 +14,7 @@ let
     # JetBrains
     # jetbrains.clion
     # jetbrains.pycharm
+    intellij-idea
 
     # Unity
     unityhub

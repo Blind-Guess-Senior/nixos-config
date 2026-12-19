@@ -6,7 +6,7 @@
 
 {
   home.packages = [
-    (inputs.nix-jetbrains-plugins.lib.buildIdeWithPlugins pkgs "webstorm" [
+    (inputs.nix-jetbrains-plugins.lib.buildIdeWithPlugins pkgs pkgs.webstorm [
       "org.intellij.prisma"
       "com.intellij.bigdatatools.core"
       "com.intellij.bigdatatools.kafka"
