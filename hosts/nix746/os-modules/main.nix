@@ -2,23 +2,25 @@
 
 {
   imports = [
-    # Application Sets
-    ./os-softwares.nix
+    ../../../common/os/nix
 
-    ../../../common/os/general-softwares/utils.nix
-    ../../../common/os/general-softwares/develop.nix
-    ../../../common/os/general-softwares/networking.nix
-
-    ../../../common/os/general-softwares/desktop.nix
-
-    # Per Application
+    # Display & Desktop
     ../../../common/os/graphics
     ../../../common/os/display-manager/sddm
     # ../../../common/os/desktop-environment/plasma6
 
+    # nix-ld
     ../../../common/os/nix-ld/libraries/gaming.nix
     ../../../common/os/nix-ld/libraries/X11.nix
 
+    # Application Sets
+    ./os-softwares.nix
+    ../../../common/os/general-softwares/utils.nix
+    ../../../common/os/general-softwares/develop.nix
+    ../../../common/os/general-softwares/networking.nix
+    ../../../common/os/general-softwares/desktop.nix
+
+    # Per Application
     ../../../common/os/bluetooth
     ../../../common/os/clamav
     ../../../common/os/clash-verge

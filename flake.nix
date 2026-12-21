@@ -109,10 +109,6 @@
             ./hosts/${settings.htpcHostName}/configuration.nix
             ./hosts/${settings.htpcHostName}/os-modules/main.nix
 
-            {
-              nix.settings.nix-path = [ "nixpkgs=${inputs.nixpkgs}" ];
-            }
-
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -150,10 +146,6 @@
           modules = [
             ./hosts/${settings.laptopHostName}/configuration.nix
             ./hosts/${settings.laptopHostName}/os-modules/main.nix
-
-            {
-              nix.settings.nix-path = [ "nixpkgs=${inputs.nixpkgs}" ];
-            }
 
             {
               nixpkgs.overlays = [
@@ -199,10 +191,6 @@
           modules = [
             ./hosts/${settings.lotfunHostName}/configuration.nix
             ./hosts/${settings.lotfunHostName}/os-modules/main.nix
-
-            {
-              nix.settings.nix-path = [ "nixpkgs=${inputs.nixpkgs}" ];
-            }
 
             home-manager.nixosModules.home-manager
             {

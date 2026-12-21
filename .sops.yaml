@@ -5,7 +5,7 @@ keys:
   - &user_a746_nix746 age1t68f0ctesfpeh8ugfsaeesq6m83z9js9pl907vx9rgtx8t6yl3mskafn7w
 creation_rules:
   # Shared secrets
-  - path_regex: ^common/secrets/cloudflare-ddns\.yaml$
+  - path_regex: ^common/secrets/[^/]+\.(yaml|yml|toml|json|env|ini)$
     key_groups:
       - age:
           - *host_htpc746

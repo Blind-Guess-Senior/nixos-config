@@ -2,12 +2,17 @@
 
 {
   imports = [
+    ../../../common/os/nix
+
+    # nix-ld
+    ../../../common/os/nix-ld
+
+    # Application Sets
     ./os-softwares.nix
     ../../../common/os/general-softwares/base.nix
     ../../../common/os/general-softwares/utils.nix
 
-    ../../../common/os/nix-ld
-
+    # Per Application
     ../../../common/os/fonts
     ../../../common/os/git
     ../../../common/os/openssh

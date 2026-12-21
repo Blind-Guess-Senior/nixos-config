@@ -1,4 +1,5 @@
 { config, ... }:
+
 {
   services.cloudflare-ddns = {
     enable = true;

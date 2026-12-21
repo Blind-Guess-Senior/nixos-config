@@ -15,50 +15,7 @@ in
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-
-    # Include top-level secrets definitions.
-    ./top-level-secrets.nix
   ];
-
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-      "configurable-impure-env"
-    ];
-
-    # Nix channels mirror.
-    substituters = [
-      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=20"
-      "https://mirrors.ustc.edu.cn/nix-channels/store?priority=20"
-      "https://mirror.sjtu.edu.cn/nix-channels/store?priority=20"
-      "https://cache.nixos.org/"
-    ];
-    extra-substituters = [
-      "https://nix-community.cachix.org"
-      # "https://deepseek-harness-nix.cachix.org"
-    ];
-    extra-trusted-public-keys = [
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      # "deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA="
-    ];
-
-    # GOPROXY for root. e.g. sudo nixos-rebuild switch
-    impure-env = [ "GOPROXY=https://goproxy.cn,direct" ];
-  };
-
-  # Allow unfree
-  nixpkgs.config = {
-    allowUnfree = true;
-    allowInsecurePredicate = _: true;
-  };
-
-  nix.extraOptions = ''
-    !include ${config.sops.secrets."nix_access_tokens_github".path}
-  '';
-
-  # GOPROXY for trusted user. e.g. nix shell
-  systemd.services.nix-daemon.environment.GOPROXY = "https://goproxy.cn,direct";
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -66,10 +23,6 @@ in
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  boot.kernelParams = [
-    "zswap.enabled=1"
-  ];
 
   networking.hostName = "nix746"; # Define your hostname.
 
