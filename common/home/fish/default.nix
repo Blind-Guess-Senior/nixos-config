@@ -5,6 +5,7 @@
     enable = true;
 
     shellAliases = {
+      # os alias
       "osupd" = "sudo nixos-rebuild switch --show-trace";
       "osdry" = "sudo nixos-rebuild dry-activate --show-trace";
       "oshistory" = "nix profile history --profile /nix/var/nix/profiles/system";
@@ -13,8 +14,12 @@
       "osgc14" = "osclean14 && sudo nix store gc";
       "osrepl" = "nix repl -f flake:nixpkgs";
 
+      # sops alias
       "hsops" =
         ''sudo env EDITOR=nano SOPS_AGE_KEY="$(sudo ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key)" sops''; # sops utils for host usage
+
+      # other alias
+      "zswap-" = "grep -E '^(Zswap|Zswapped):' /proc/meminfo";
     };
 
     plugins = [
