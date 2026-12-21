@@ -22,6 +22,7 @@
     ../../../../common/home/go-musicfox
     ../../../../common/home/lutris
     ../../../../common/home/neovim
+    ../../../../common/home/zoxide
 
     ./antigravity
     ./cc-switch
