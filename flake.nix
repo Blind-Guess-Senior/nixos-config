@@ -185,6 +185,38 @@
           ];
         };
 
+        "${settings.desktopHostName}" = nixpkgs.lib.nixosSystem {
+          specialArgs = argumentsWithHostinfo settings.desktopHostName;
+
+          modules = [
+            ./hosts/${settings.desktopHostName}/configuration.nix
+            ./hosts/${settings.desktopHostName}/os-modules/main.nix
+
+            sops-nix.nixosModules.sops
+
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.extraSpecialArgs = homeArguments;
+              home-manager.backupFileExtension = "hm-backup";
+              home-manager.overwriteBackup = true;
+
+              home-manager.sharedModules = [
+                sops-nix.homeModules.default
+              ];
+
+              home-manager.users = {
+                a746 = {
+                  imports = [
+                    ./hosts/${settings.desktopHostName}/home/a746/home.nix
+                  ];
+                };
+              };
+            }
+          ];
+        };
+
         "${settings.lotfunHostName}" = nixpkgs.lib.nixosSystem {
           specialArgs = argumentsWithHostinfo settings.lotfunHostName;
 

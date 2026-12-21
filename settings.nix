@@ -8,6 +8,9 @@
   laptopHostName = "nix746";
   laptopSystem = "x86_64-linux";
 
+  desktopHostName = "desktop746";
+  desktopSystem = "x86_64-linux";
+
   lotfunHostName = "lotfun746";
   lotfunSystem = "x86_64-linux";
 

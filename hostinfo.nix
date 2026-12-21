@@ -12,4 +12,10 @@ in
       gpu = "intel";
     };
   };
+
+  ${settings.desktopHostName} = {
+    hardware = {
+      gpu = "nvidia";
+    };
+  };
 }
