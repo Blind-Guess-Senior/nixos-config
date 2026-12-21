@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ../../../../common/os/forgejo ];
+
   services.forgejo = {
     stateDir = "/mnt/data/forgejo";
 

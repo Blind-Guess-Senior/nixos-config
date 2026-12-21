@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ../../../../../common/home/git ];
+
   programs.git = {
     settings = {
       user = {

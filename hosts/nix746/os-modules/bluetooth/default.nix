@@ -1,13 +1,8 @@
-{
-  config,
-  pkgs,
-  lib,
-  inputs,
-  outputs,
-  ...
-}:
+{ ... }:
 
 {
+  imports = [ ../../../../common/os/bluetooth ];
+
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;

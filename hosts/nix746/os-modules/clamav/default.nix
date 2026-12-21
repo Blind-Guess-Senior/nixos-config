@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  imports = [ ../../../../common/os/clamav ];
+
   services.clamav = {
     updater = {
       enable = true;

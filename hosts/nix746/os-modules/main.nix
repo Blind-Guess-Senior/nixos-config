@@ -6,7 +6,7 @@
 
     # Display & Desktop
     ../../../common/os/graphics
-    ../../../common/os/display-manager/sddm
+    ./sddm
     # ../../../common/os/desktop-environment/plasma6
 
     # nix-ld
@@ -21,11 +21,8 @@
     ../../../common/os/general-softwares/desktop.nix
 
     # Per Application
-    ../../../common/os/bluetooth
-    ../../../common/os/clamav
     ../../../common/os/clash-verge
     ../../../common/os/envfs
-    ../../../common/os/fonts
     ../../../common/os/git
     ../../../common/os/gnupg
     ../../../common/os/kmscon
@@ -41,7 +38,6 @@
     ./fonts
     ./network
     ./postgresql
-    ./sddm
 
     ./os-dev.nix
   ];

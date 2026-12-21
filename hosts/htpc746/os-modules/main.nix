@@ -6,7 +6,7 @@
 
     # Display & Desktop
     ../../../common/os/graphics
-    ../../../common/os/display-manager/sddm
+    ./sddm
     ../../../common/os/desktop-environment/plasma6
 
     # nix-ld
@@ -22,14 +22,9 @@
     # Per Application
     ../../../common/os/clamav
     ../../../common/os/calibre-web
-    ../../../common/os/firefly-iii
     ../../../common/os/fonts
-    ../../../common/os/forgejo
     ../../../common/os/git
-    ../../../common/os/hedgedoc
-    ../../../common/os/openssh
     ../../../common/os/pipewire
-    ../../../common/os/postgresql
     ../../../common/os/radicale
     ../../../common/os/sops-nix
     ../../../common/os/tailscale
@@ -40,7 +35,6 @@
     ./firewall
     ./forgejo
     ./hedgedoc
-    ./sddm
     ./network
     ./nginx
     ./openssh

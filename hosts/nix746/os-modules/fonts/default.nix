@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ../../../../common/os/fonts ];
+
   fonts.packages = with pkgs; [
     # Default Fonts
     dejavu_fonts

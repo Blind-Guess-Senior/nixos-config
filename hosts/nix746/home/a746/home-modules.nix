@@ -18,9 +18,7 @@
     ../../../../common/home/fcitx5
     ../../../../common/home/firefox
     ../../../../common/home/fish
-    ../../../../common/home/git
     ../../../../common/home/go-musicfox
-    ../../../../common/home/lutris
     ../../../../common/home/neovim
     ../../../../common/home/zoxide
 
