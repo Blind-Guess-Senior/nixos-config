@@ -18,7 +18,7 @@
     obsidian
     kdePackages.okular
     gnome-text-editor
-    apostrophe
+    # apostrophe # version 3.4 has bug, use flatpak version now
 
     # KDE
     kdePackages.kcalc

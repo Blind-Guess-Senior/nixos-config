@@ -48,4 +48,7 @@
 
   services.udisks2.enable = true;
   services.udev.packages = [ pkgs.libmtp ];
+
+  xdg.portal={enable = true;};
+  services.flatpak.enable = true;
 }
