@@ -102,6 +102,11 @@ in
           "browser.newtabpage.activity-stream.section.highlights.includeDownloads" = false;
           "browser.newtabpage.activity-stream.section.highlights.includeVisited" = false;
 
+          # auto unload
+          "browser.tabs.unloadOnLowMemory" = true;
+          "browser.low_commit_space_threshold_mb" = 1024;
+          "browser.tabs.min_inactive_duration_before_unload" = 900000;
+
           "browser.tabs.tabmanager.enabled" = false;
 
           "browser.urlbar.trustPanel.breachAlerts" = false;
