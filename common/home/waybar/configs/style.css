@@ -38,29 +38,23 @@ window#waybar {
     box-shadow: inset 0 -2px #e06c75;
 }
 
+#custom-media-prev,
+#custom-media-toggle,
+#custom-media-next {
+    min-width: 22px;
+    color: #999999;
+}
+
 #custom-media-toggle {
-    padding: 0 2px 0 8px;
     color: #d0d0d0;
 }
 
-#custom-media-toggle:hover {
-    color: #ffffff;
-}
-
-#media {
-    margin-left: 0;
-    min-width: 400px;
-    color: #beebee;
-}
 
 #custom-media-scroll {
-    padding: 0 6px 0 4px;
+    min-width: 360px;
+    padding: 0 6px;
     color: #beebee;
     font-size: 14px;
-}
-
-#custom-media-scroll.scrolling {
-    min-width: 375px;
 }
 
 #custom-media-scroll.paused {
@@ -70,17 +64,6 @@ window#waybar {
 #custom-media-scroll.stopped {
     padding: 0;
     min-width: 0;
-}
-
-#custom-media-prev,
-#custom-media-next {
-    padding: 0 4px;
-    color: #888888;
-}
-
-#custom-media-prev:hover,
-#custom-media-next:hover {
-    color: #ffffff;
 }
 
 #custom-media-time {

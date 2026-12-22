@@ -2,8 +2,11 @@
 import json
 import os
 import re
+import ctypes as ffi
+from pathlib import Path
 import select
 import signal
+import sys
 import subprocess
 import time
 import unicodedata
@@ -11,6 +14,7 @@ import unicodedata
 MAX_UNITS = 48.0
 TICK = 0.28
 LOOKAHEAD = 0.15
+LRC_REFRESH_TICKS = 4
 TS_RE = re.compile(r"\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]")
 COPY_FILE = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "waybar-current-lyric")
 
@@ -61,83 +65,179 @@ def parse_lrc(raw: str):
                 by_ts[ts][1] = lyric
     return sorted((ts, v[0], v[1]) for ts, v in by_ts.items())
 
+OUTPUT = os.environ.get("WAYBAR_OUTPUT_NAME", "default")
+RUNTIME = Path(os.environ["XDG_RUNTIME_DIR"])
+# Waybar passes the output name to exec, but not to click or scroll commands.
+PLAYER = RUNTIME / "waybar-media.player"
+FIELDS = ("playerInstance", "playerName", "status", "mpris:length", "mpris:trackid",
+          "title", "artist", "album", "xesam:asText")
+FORMAT = "\x1f".join("{{" + field + "}}" for field in FIELDS) + "\x1e"
+def duration(seconds):
+    minutes, seconds = divmod(int(seconds), 60)
+    if minutes >= 60:
+        return f"{minutes // 60}:{minutes % 60:02}:{seconds:02}"
+    return f"{minutes}:{seconds:02}"
+
+
+def waybar_library(soname):
+    # NixOS stores Waybar's shared libraries outside the system loader path.
+    for line in Path(f"/proc/{os.getppid()}/maps").read_text().splitlines():
+        if f"/lib/{soname}." in line:
+            return ffi.CDLL(line.split()[-1])
+    return ffi.CDLL(soname)
+
+
+def position_reader():
+    # playerctl --follow extrapolates position and may reset it on pause.
+    # Read the selected player's actual Position over one session connection.
+    lib = waybar_library("libsystemd.so.0")
+    bus = ffi.c_void_p()
+    if lib.sd_bus_open_user(ffi.byref(bus)) < 0:
+        raise RuntimeError("Cannot connect to session bus")
+    lib.sd_bus_set_method_call_timeout(bus, ffi.c_uint64(250000))
+    get = lib.sd_bus_get_property_trivial
+    get.argtypes = [ffi.c_void_p, ffi.c_char_p, ffi.c_char_p, ffi.c_char_p,
+                    ffi.c_char_p, ffi.c_void_p, ffi.c_char, ffi.c_void_p]
+    get.restype = ffi.c_int
+
+    def read(player):
+        value = ffi.c_int64()
+        name = ("org.mpris.MediaPlayer2." + player).encode()
+        result = get(bus, name, b"/org/mpris/MediaPlayer2", b"org.mpris.MediaPlayer2.Player",
+                     b"Position", None, b"x", ffi.byref(value))
+        if result >= 0:
+            return max(0, value.value) / 1e6
+        return None
+
+    return read
+
+
+def records(stream):
+    # A blank line means the last player disappeared. LRC itself is multiline.
+    buf = bytearray()
+    while True:
+        chunk = os.read(stream.fileno(), 65536)
+        if not chunk:
+            return
+        buf.extend(chunk)
+        latest = None
+        while buf:
+            if buf.startswith(b"\n"):
+                del buf[:1]
+                latest = []
+                continue
+            end = buf.find(b"\x1e\n")
+            if end < 0:
+                break
+            latest = buf[:end].decode(errors="replace").split("\x1f", len(FIELDS) - 1)
+            del buf[:end + 2]
+        if latest is not None:
+            yield latest
+
+
+def channel(name):
+    path = RUNTIME / f"waybar-media-{OUTPUT}.{name}.fifo"
+    try:
+        os.mkfifo(path, 0o600)
+    except FileExistsError:
+        if not path.is_fifo():
+            raise
+    return path
+
+
 def write_copy_cache(text: str):
     try:
         with open(COPY_FILE, "w", encoding="utf-8") as f:
             f.write(text)
-    except OSError:
+    except Exception:
         pass
 
-# playerctl follows MPRIS signals and interpolates position locally. Lyrics
-# can span many lines, so delimit the complete record before decoding it.
-FIELDS = ("status", "position", "title", "artist", "album", "playerName", "xesam:asText")
-FORMAT = "\x1f".join("{{" + field + "}}" for field in FIELDS) + "\x1e"
 
+def states(stream, channels):
+    def send(name, text):
+        os.write(channels[name], (text + "\n").encode())
 
-def events(stream):
-    pending = b""
-    record = bytearray()
-    delay = None
-    while True:
-        if not select.select([stream], [], [], delay)[0]:
-            delay = yield None
+    position = position_reader()
+    last_clock = last_icon = None
+    for fields in records(stream):
+        if len(fields) != len(FIELDS) or fields[2] == "Stopped" or not fields[5]:
+            for name in channels:
+                send(name, "")
+            PLAYER.unlink(missing_ok=True)
+            last_clock = last_icon = None
+            yield None, ""
             continue
-        chunk = os.read(stream.fileno(), 65536)
-        if not chunk:
-            return
-        pending += chunk
-        *lines, pending = pending.split(b"\n")
-        for line in lines:
-            if not record and not line:
-                delay = yield []
-            elif line.endswith(b"\x1e"):
-                record.extend(line[:-1])
-                delay = yield record.decode(errors="replace").split("\x1f", 6)
-                record.clear()
-            else:
-                record.extend(line + b"\n")
+
+        instance, player, status, length, _, title, artist, album, raw = fields
+        if not PLAYER.exists() or PLAYER.read_text() != instance:
+            tmp = PLAYER.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(instance)
+            tmp.replace(PLAYER)
+        icon = "▶" if status == "Playing" else "⏸"
+        if last_icon is None:
+            send("prev-icon", "")
+            send("next-icon", "")
+        if icon != last_icon:
+            send("toggle", icon)
+            last_icon = icon
+        total = duration(int(length) / 1e6) if length.isdigit() else ""
+        while True:
+            seconds = position(instance)
+            clock = duration(seconds) if seconds is not None else ""
+            clock = (clock + "/" + total) if clock or total else ""
+            if clock != last_clock:
+                send("clock", clock)
+                last_clock = clock
+            yield (status, seconds or 0, title, artist, album, player), raw
+            if select.select([stream], [], [], 0)[0]:
+                break
 
 
-def follow(stream):
-    last_track = last_raw_lrc = stale_raw_lrc = None
-    last_output = last_copied_cache = None
-    offset = 0
+def display(updates):
+    last_track = None
+    last_raw_lrc = ""
+    stale_raw_lrc = None
     lrc_lines = []
-    updates = events(stream)
-    delay = None
-    while True:
-        try:
-            state = updates.send(delay)
-        except StopIteration:
-            return
-        delay = None
-        if state is not None:
-            if len(state) != 7 or state[0] == "Stopped" or not state[2]:
-                last_track = last_raw_lrc = stale_raw_lrc = None
-                lrc_lines = []
-                if last_copied_cache != "":
-                    write_copy_cache("")
-                    last_copied_cache = ""
-                last_output = None
-                print(json.dumps({"text": "", "tooltip": "", "class": ["stopped"]}), flush=True)
-                continue
-            status, pos_us, title, artist, album, player, raw = state
-            position = int(pos_us) / 1e6 if pos_us.isdigit() else 0
-            updated = time.monotonic()
-            track = (player, title, artist, album)
-            if track != last_track:
-                stale_raw_lrc = last_raw_lrc if last_track and last_track[0] == player else None
-                last_track = track
-                last_raw_lrc = None
-                lrc_lines = []
-                offset = 0
+    last_display_src = ""
+    last_copied_cache = None
+    offset = 0
+    tick_cnt = 0
+
+    for state, raw in updates:
+        if not state or state[0] == "Stopped" or not state[2]:
+            last_track = None
+            last_raw_lrc = ""
+            stale_raw_lrc = None
+            lrc_lines = []
+            last_display_src = ""
+            offset = 0
+            tick_cnt = 0
+            if last_copied_cache != "":
+                write_copy_cache("")
+                last_copied_cache = ""
+            print(json.dumps({"text": "", "tooltip": "", "class": ["stopped"]}), flush=True)
+            time.sleep(0.5)
+            continue
+
+        status, pos_sec, title, artist, album, player = state
+        track = (player, title, artist)
+
+        if track != last_track:
+            last_track = track
+            stale_raw_lrc = last_raw_lrc if last_raw_lrc else None
+            lrc_lines = []
+            last_display_src = ""
+            offset = 0
+            tick_cnt = 0
+
+        if tick_cnt % LRC_REFRESH_TICKS == 0:
             if raw != stale_raw_lrc and raw != last_raw_lrc:
                 stale_raw_lrc = None
                 last_raw_lrc = raw
-                lrc_lines = parse_lrc(raw)
-        pos_sec = position
-        if status == "Playing":
-            pos_sec += time.monotonic() - updated
+                lrc_lines = parse_lrc(raw) if raw.strip() else []
+                offset = 0
+        tick_cnt += 1
+
         song_label = f"{title} - {artist}" if artist else title
 
         # 查找当前歌词；前奏/无歌词时回退显示歌名-歌手
@@ -157,9 +257,12 @@ def follow(stream):
             lyric, trans = "", ""
             display_src = song_label
 
+        if display_src != last_display_src:
+            last_display_src = display_src
+            offset = 0
+
         # 把完整歌词（无歌词时为歌名）写入缓存文件，供左键一键复制
         if display_src != last_copied_cache:
-            offset = 0
             write_copy_cache(display_src)
             last_copied_cache = display_src
 
@@ -184,25 +287,38 @@ def follow(stream):
                 tip_lines.append(trans)
         tip_lines.append(f"\n({player} · {status})")
 
-        output = {"text": shown, "tooltip": "\n".join(tip_lines), "class": cls}
-        if output != last_output:
-            print(json.dumps(output), flush=True)
-            last_output = output
-        if status == "Playing":
-            if "scrolling" in cls:
-                delay = TICK
-            if cur_idx + 1 < len(lrc_lines):
-                until_next = lrc_lines[cur_idx + 1][0] - pos_sec - LOOKAHEAD
-                delay = min(delay or float("inf"), max(0.001, until_next))
+        print(
+            json.dumps({
+                "text": shown,
+                "tooltip": "\n".join(tip_lines),
+                "class": cls,
+            }),
+            flush=True,
+        )
+        time.sleep(TICK)
 
 
 if __name__ == "__main__":
-    write_copy_cache("")
-    print('{"text": ""}', flush=True)
-    with subprocess.Popen(["playerctl", "--follow", "metadata", "--format", FORMAT],
-                          stdout=subprocess.PIPE) as player:
-        signal.signal(signal.SIGTERM, lambda *_: player.terminate())
-        try:
-            follow(player.stdout)
-        finally:
-            player.terminate()
+    labels = ("clock", "toggle", "prev-icon", "next-icon")
+    if len(sys.argv) > 1:
+        command = sys.argv[1]
+        if command in labels:
+            os.execlp("cat", "cat", str(channel(command)))
+        if command in ("next", "previous", "play-pause"):
+            try:
+                player = PLAYER.read_text()
+            except FileNotFoundError:
+                sys.exit("Waybar: no active media player")
+            os.execlp("playerctl", "playerctl", "--player", player, command)
+    else:
+        channels = {name: os.open(channel(name), os.O_RDWR | os.O_NONBLOCK) for name in labels}
+        with subprocess.Popen(["playerctl", "--follow", "metadata", "--format", FORMAT],
+                              stdout=subprocess.PIPE) as proc:
+            signal.signal(signal.SIGTERM, lambda *_: proc.terminate())
+            try:
+                display(states(proc.stdout, channels))
+            finally:
+                proc.terminate()
+                for fd in channels.values():
+                    os.close(fd)
+                PLAYER.unlink(missing_ok=True)

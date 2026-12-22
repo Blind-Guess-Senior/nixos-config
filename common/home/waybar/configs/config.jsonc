@@ -9,9 +9,7 @@
 
     "modules-left": [
         "niri/workspaces",
-        "custom/media-toggle",
-        "group/media",
-        "custom/media-time"
+        "group/media"
     ],
     "modules-center": [
         "niri/window"
@@ -37,23 +35,20 @@
     },
 
     "custom/media-toggle": {
-        "exec": "playerctl --follow status | sed -u 's/^Playing$/▶/;s/^Paused$/⏸/;s/^Stopped$//'",
+        "exec": "$HOME/.config/waybar/scripts/scroll-mpris.py toggle",
         "restart-interval": 3,
         "exec-on-event": false,
         "tooltip": false,
-        "on-click": "playerctl play-pause"
+        "on-click": "$HOME/.config/waybar/scripts/scroll-mpris.py play-pause"
     },
     "group/media": {
         "orientation": "horizontal",
-        "drawer": {
-            "transition-duration": 200,
-            "children-class": "media-btn",
-            "transition-left-to-right": true
-        },
         "modules": [
-            "custom/media-scroll",
             "custom/media-prev",
-            "custom/media-next"
+            "custom/media-toggle",
+            "custom/media-next",
+            "custom/media-scroll",
+            "custom/media-time"
         ]
     },
     "custom/media-scroll": {
@@ -63,24 +58,29 @@
         "return-type": "json",
         "escape": true,
         "align": 0,
+        "max-length": 44,
         "justify": "left",
         "on-click": "f=\"${XDG_RUNTIME_DIR:-/tmp}/waybar-current-lyric\"; [ -s \"$f\" ] && wl-copy < \"$f\"",
-        "on-click-right": "playerctl next",
-        "on-scroll-up": "playerctl next",
-        "on-scroll-down": "playerctl previous"
+        "on-click-right": "$HOME/.config/waybar/scripts/scroll-mpris.py next",
+        "on-scroll-up": "$HOME/.config/waybar/scripts/scroll-mpris.py next",
+        "on-scroll-down": "$HOME/.config/waybar/scripts/scroll-mpris.py previous"
     },
     "custom/media-prev": {
-        "format": "  ",
+        "exec": "$HOME/.config/waybar/scripts/scroll-mpris.py prev-icon",
+        "restart-interval": 3,
+        "exec-on-event": false,
         "tooltip": false,
-        "on-click": "playerctl previous"
+        "on-click": "$HOME/.config/waybar/scripts/scroll-mpris.py previous"
     },
     "custom/media-next": {
-        "format": "  ",
+        "exec": "$HOME/.config/waybar/scripts/scroll-mpris.py next-icon",
+        "restart-interval": 3,
+        "exec-on-event": false,
         "tooltip": false,
-        "on-click": "playerctl next"
+        "on-click": "$HOME/.config/waybar/scripts/scroll-mpris.py next"
     },
     "custom/media-time": {
-        "exec": "playerctl --follow metadata --format '{{duration(position)}}/{{duration(mpris:length)}}'",
+        "exec": "$HOME/.config/waybar/scripts/scroll-mpris.py clock",
         "restart-interval": 3,
         "tooltip": false
     },
