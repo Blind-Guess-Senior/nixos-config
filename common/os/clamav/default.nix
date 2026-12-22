@@ -4,7 +4,7 @@
   environment.systemPackages = [ pkgs.clamav ];
 
   services.clamav = {
-    daemon = {
+    daemon = lib.mkDefault {
       enable = true;
     };
 
