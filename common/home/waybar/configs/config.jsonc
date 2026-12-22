@@ -37,11 +37,11 @@
     },
 
     "custom/media-toggle": {
-        "exec": "s=$(playerctl status 2>/dev/null); [ \"$s\" = 'Playing' ] && echo '▶' || ([ \"$s\" = 'Paused' ] && echo '⏸' || echo '')",
-        "interval": 1,
-        "signal": 8,
+        "exec": "playerctl --follow status | sed -u 's/^Playing$/▶/;s/^Paused$/⏸/;s/^Stopped$//'",
+        "restart-interval": 3,
+        "exec-on-event": false,
         "tooltip": false,
-        "on-click": "playerctl play-pause && pkill -RTMIN+8 waybar"
+        "on-click": "playerctl play-pause"
     },
     "group/media": {
         "orientation": "horizontal",
@@ -58,6 +58,8 @@
     },
     "custom/media-scroll": {
         "exec": "$HOME/.config/waybar/scripts/scroll-mpris.py",
+        "restart-interval": 3,
+        "exec-on-event": false,
         "return-type": "json",
         "escape": true,
         "align": 0,
@@ -78,8 +80,8 @@
         "on-click": "playerctl next"
     },
     "custom/media-time": {
-        "exec": "t=$(playerctl metadata --format '{{duration(position)}}/{{duration(mpris:length)}}' 2>/dev/null); [ -n \"$t\" ] && [ \"$t\" != '/' ] && echo \"$t\" || echo ''",
-        "interval": 1,
+        "exec": "playerctl --follow metadata --format '{{duration(position)}}/{{duration(mpris:length)}}'",
+        "restart-interval": 3,
         "tooltip": false
     },
 
