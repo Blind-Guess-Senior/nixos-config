@@ -1,0 +1,6 @@
+// Host-specific Niri entry for desktop746.
+
+include "/etc/nixos/common/home/wayland-compositor/niri/configs/config.kdl"
+
+include "output.kdl"
+include "named-workspace.kdl"

@@ -31,6 +31,7 @@
     ./jetbrains-webstorm
     ./lutris
     ./lutris-coverup
+    ./niri
     ./sops-nix
     # ./vscode
 

@@ -1,19 +1,29 @@
 { portal }:
 
-{ config, ... }:
+{ config, lib, ... }:
 
 let
-  niriPath = "/etc/nixos/common/home/wayland-compositor/niri/configs";
+  cfg = config.custom.niri;
 in
 {
+  options.custom.niri = {
+    configPath = lib.mkOption {
+      type = lib.types.str;
+      default = "/etc/nixos/common/home/wayland-compositor/niri/configs";
+      description = "Path to the Niri configuration directory symlinked to ~/.config/niri.";
+    };
+  };
+
   imports = [
     (portal { desktop = "niri"; })
   ];
 
-  wayland.windowManager.niri = {
-    enable = true;
-    portalPackage = null;
-  };
+  config = {
+    wayland.windowManager.niri = {
+      enable = true;
+      portalPackage = null;
+    };
 
-  xdg.configFile."niri".source = config.lib.file.mkOutOfStoreSymlink niriPath;
+    xdg.configFile."niri".source = config.lib.file.mkOutOfStoreSymlink cfg.configPath;
+  };
 }

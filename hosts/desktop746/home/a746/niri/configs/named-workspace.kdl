@@ -1,0 +1,5 @@
+// Host-specific named workspaces for desktop746.
+// Example:
+// workspace "dev" {
+//     open-on-output "DP-1"
+// }

@@ -24,6 +24,7 @@
     ../../../../common/home/zoxide
 
     ./git
+    ./niri
     ./sops-nix
   ];
 }
