@@ -11,6 +11,8 @@
     ../../../../common/home/general-softwares/desktop.nix
     ../../../../common/home/general-softwares/fun.nix
 
+    ../../../../common/home/antigravity
+    ../../../../common/home/cc-switch
     ../../../../common/home/claude-code
     ../../../../common/home/chromium
     # ../../../../common/home/deepseek-harness
@@ -22,8 +24,6 @@
     ../../../../common/home/neovim
     ../../../../common/home/zoxide
 
-    ./antigravity
-    ./cc-switch
     ./git
     ./godot
     ./jetbrains-rider
