@@ -10,14 +10,14 @@
 
     # nix-ld
     ../../../common/os/nix-ld/libraries/gaming.nix
-    # ../../../common/os/nix-ld/libraries/X11.nix
+    ../../../common/os/nix-ld/libraries/X11.nix
 
     # Application Sets
     ./os-softwares.nix
     ../../../common/os/general-softwares/utils.nix
-    # ../../../common/os/general-softwares/develop.nix
+    ../../../common/os/general-softwares/develop.nix
     ../../../common/os/general-softwares/networking.nix
-    # ../../../common/os/general-softwares/desktop.nix
+    ../../../common/os/general-softwares/desktop.nix
 
     # Per Application
     # ../../../common/os/clamav
