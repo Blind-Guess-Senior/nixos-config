@@ -55,7 +55,7 @@
     ];
   };
 
-  fileSystems."/data" = {
+  fileSystems."/data/koixia" = {
     device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
     fsType = "btrfs";
     options = [
