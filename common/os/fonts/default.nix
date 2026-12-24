@@ -12,6 +12,8 @@
 
     source-han-sans
 
+    hack-font
+
     monaspace
   ];
 
