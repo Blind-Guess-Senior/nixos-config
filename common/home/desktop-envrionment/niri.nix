@@ -46,6 +46,7 @@
     kdePackages.filelight # disk usage
     kdePackages.konsole # for dolphin
     alacritty # Shell
+    alacritty.terminfo
 
     kdePackages.ark # Compress gui
   ];
