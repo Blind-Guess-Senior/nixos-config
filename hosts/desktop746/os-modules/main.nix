@@ -10,32 +10,32 @@
 
     # nix-ld
     ../../../common/os/nix-ld/libraries/gaming.nix
-    ../../../common/os/nix-ld/libraries/X11.nix
+    # ../../../common/os/nix-ld/libraries/X11.nix
 
     # Application Sets
     ./os-softwares.nix
     ../../../common/os/general-softwares/utils.nix
-    ../../../common/os/general-softwares/develop.nix
+    # ../../../common/os/general-softwares/develop.nix
     ../../../common/os/general-softwares/networking.nix
-    ../../../common/os/general-softwares/desktop.nix
+    # ../../../common/os/general-softwares/desktop.nix
 
     # Per Application
-    ../../../common/os/clamav
+    # ../../../common/os/clamav
     ../../../common/os/clash-verge
-    ../../../common/os/envfs
+    # ../../../common/os/envfs
     ../../../common/os/git
     ../../../common/os/gnupg
-    ../../../common/os/kmscon
+    # ../../../common/os/kmscon
     ../../../common/os/oo7
     ../../../common/os/openssh
     ../../../common/os/pipewire
     ../../../common/os/printing
     ../../../common/os/sops-nix
-    ../../../common/os/tailscale
+    # ../../../common/os/tailscale
 
     ./bluetooth
-    ./cloudflare-ddns
-    ./fonts
+    # ./cloudflare-ddns
+    # ./fonts
     ./network
   ];
 

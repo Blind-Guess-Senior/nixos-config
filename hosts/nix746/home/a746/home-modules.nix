@@ -22,6 +22,7 @@
     ../../../../common/home/fish
     ../../../../common/home/go-musicfox
     ../../../../common/home/neovim
+    ../../../../common/home/vscode
     ../../../../common/home/zoxide
 
     ./git
