@@ -1,5 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  vscodePath = "/etc/nixos/common/home/vscode/configs";
+in
 {
   programs.vscode = {
     enable = true;
@@ -31,5 +34,12 @@
 
       # About Others
     ];
+  };
+
+  xdg.configFile = {
+    "Code/User/settings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${vscodePath}/settings.json";
+    "Code/User/keybindings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${vscodePath}/keybindings.json";
   };
 }

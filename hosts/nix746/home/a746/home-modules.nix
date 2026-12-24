@@ -32,7 +32,7 @@
     ./lutris
     ./lutris-coverup
     ./sops-nix
-    ./vscode
+    # ./vscode
 
     ./dev-envs
   ];
