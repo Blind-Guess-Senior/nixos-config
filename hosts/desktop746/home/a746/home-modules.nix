@@ -13,17 +13,17 @@
 
     ../../../../common/home/antigravity
     ../../../../common/home/cc-switch
-    # ../../../../common/home/chromium
+    ../../../../common/home/chromium
     ../../../../common/home/direnv
     ../../../../common/home/fcitx5
     ../../../../common/home/firefox
     ../../../../common/home/fish
-    # ../../../../common/home/lutris
     ../../../../common/home/neovim
     ../../../../common/home/vscode
     ../../../../common/home/zoxide
 
     ./git
+    ./lutris
     ./niri
     ./sops-nix
   ];

@@ -9,7 +9,7 @@
     branch = "legacy_580";
 
     modesetting.enable = true;
-    
+
     powerManagement.enable = false;
     powerManagement.finegrained = false;
 

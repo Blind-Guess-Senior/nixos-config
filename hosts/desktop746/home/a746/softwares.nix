@@ -7,23 +7,23 @@ let
     # AI Agents
     codex
 
-    # texliveFull
+    texliveFull
     # intellij-idea
     # unityhub
   ];
 
   officePackages = with pkgs; [
-    # thunderbird
-    # libreoffice
-    # feishu
-    # qq
-    # wemeet
+    thunderbird
+    libreoffice
+    feishu
+    qq
+    wemeet
   ];
 
   dailyPackages = with pkgs; [
     # calibre
     # transmission_4-qt
-    # tuxguitar
+    tuxguitar
   ];
 
   gamePackages = with pkgs; [
@@ -31,9 +31,5 @@ let
   ];
 in
 {
-  home.packages =
-    developPackages
-    ++ officePackages
-    ++ dailyPackages
-    ++ gamePackages;
+  home.packages = developPackages ++ officePackages ++ dailyPackages ++ gamePackages;
 }
