@@ -11,16 +11,18 @@
     ../../../../common/home/general-softwares/desktop.nix
     ../../../../common/home/general-softwares/fun.nix
 
+    ../../../../common/home/antigravity
+    ../../../../common/home/cc-switch
     ../../../../common/home/chromium
     ../../../../common/home/direnv
     ../../../../common/home/fcitx5
     ../../../../common/home/firefox
     ../../../../common/home/fish
-    ../../../../common/home/git
     ../../../../common/home/lutris
     ../../../../common/home/neovim
     ../../../../common/home/zoxide
 
+    ./git
     ./sops-nix
   ];
 }

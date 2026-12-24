@@ -192,6 +192,12 @@
             ./hosts/${settings.desktopHostName}/configuration.nix
             ./hosts/${settings.desktopHostName}/os-modules/main.nix
 
+            {
+              nixpkgs.overlays = [
+                nix-vscode-extensions.overlays.default
+              ];
+            }
+
             sops-nix.nixosModules.sops
 
             home-manager.nixosModules.home-manager

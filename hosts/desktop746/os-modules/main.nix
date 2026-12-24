@@ -26,6 +26,7 @@
     ../../../common/os/git
     ../../../common/os/gnupg
     ../../../common/os/kmscon
+    ../../../common/os/oo7
     ../../../common/os/openssh
     ../../../common/os/pipewire
     ../../../common/os/printing
