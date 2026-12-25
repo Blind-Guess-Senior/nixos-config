@@ -1,4 +1,4 @@
 [formatter.nixfmt]
 command = "nixfmt"
 includes = ["*.nix"]
-excludes = ["hardware-configuration.nix"]
+excludes = ["**/hardware-configuration.nix"]

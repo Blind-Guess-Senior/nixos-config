@@ -35,6 +35,7 @@
 
     ./bluetooth
     ./cloudflare-ddns
+    ./disks
     ./fonts
     ./network
     ./openrazer

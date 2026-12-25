@@ -27,58 +27,44 @@
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
-    fsType = "btrfs";
-    options = [
-      "subvol=root"
-      "compress=zstd"
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
+      fsType = "btrfs";
+      options = [ "subvol=root" ];
+    };
+
+  fileSystems."/nix" =
+    { device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
+
+  fileSystems."/data/koixia" =
+    { device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
+      fsType = "btrfs";
+      options = [ "subvol=data" ];
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/12B3-CAA0";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
+
+  fileSystems."/data/wu" =
+    { device = "/dev/disk/by-uuid/c83559b3-3523-44a3-b86f-e1ec4ac63c0e";
+      fsType = "btrfs";
+    };
+
+  swapDevices =
+    [ { device = "/dev/disk/by-uuid/7ee8d0e3-560b-4c0e-82ef-4827eee70f5a"; }
     ];
-  };
-
-  fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
-    fsType = "btrfs";
-    options = [
-      "subvol=home"
-      "compress=zstd"
-    ];
-  };
-
-  fileSystems."/nix" = {
-    device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
-    fsType = "btrfs";
-    options = [
-      "subvol=nix"
-      "compress=zstd"
-      "noatime"
-    ];
-  };
-
-  fileSystems."/data/koixia" = {
-    device = "/dev/disk/by-uuid/2092f471-dd02-4501-b64d-8be7eb08bd58";
-    fsType = "btrfs";
-    options = [
-      "subvol=data"
-      "compress=zstd"
-    ];
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/12B3-CAA0";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
-  };
-
-  systemd.tmpfiles.rules = [
-    "z /data 2775 root users -"
-    "a+ /data - - - - g:users:rwX,d:g:users:rwX"
-  ];
-
-  swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
