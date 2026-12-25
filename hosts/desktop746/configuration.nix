@@ -47,6 +47,9 @@ in
         "networkmanager"
         "wheel"
         "docker"
+        "audio"
+        "openrazer"
+        "media"
       ];
       packages = with pkgs; [
       ];

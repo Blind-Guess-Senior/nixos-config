@@ -73,6 +73,11 @@
     ];
   };
 
+  systemd.tmpfiles.rules = [
+    "z /data 2775 root users -"
+    "a+ /data - - - - g:users:rwX,d:g:users:rwX"
+  ];
+
   swapDevices = [ { device = "/dev/disk/by-label/swap"; } ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

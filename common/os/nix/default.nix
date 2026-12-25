@@ -53,4 +53,13 @@
     group = "wheel";
     mode = "0440";
   };
+
+  systemd.tmpfiles.rules = [
+    # /etc/nixos 目录属组设为 wheel，开启 setgid (2) 以便新建文件默认归属 wheel 组
+    "z /etc/nixos 2775 root wheel -"
+    # 递归追加 wheel 组权限：
+    # - g:wheel:rwX   对已有文件加 rw（大写 X 只对目录和原本可执行的文件加 x，不会把普通 .nix 变成可执行）
+    # - d:g:wheel:rwX 对目录设置默认 ACL，之后新建的文件自动 rw-、子目录自动 rwx 且继续继承
+    "A+ /etc/nixos - - - - g:wheel:rwX,d:g:wheel:rwX"
+  ];
 }

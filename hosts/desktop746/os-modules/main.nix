@@ -37,6 +37,7 @@
     ./cloudflare-ddns
     ./fonts
     ./network
+    ./openrazer
   ];
 
   programs.gamemode.enable = true;
