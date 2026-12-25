@@ -13,6 +13,12 @@ window-rule {
     open-on-workspace "game"
 }
 
+// Silver Palace
+window-rule {
+    match app-id="^steam_app_default$" title="^白银之城$"
+    open-on-workspace "game"
+}
+
 window-rule {
     match app-id="^steam$"
     open-on-workspace "game"
