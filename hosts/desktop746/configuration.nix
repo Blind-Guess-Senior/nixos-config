@@ -59,7 +59,10 @@ in
   };
 
   environment.variables = {
+    ELECTRON_TRASH = "trash-cli";
   };
+
+  systemd.tmpfiles.rules = [ "d /.Trash-1000 0770 root users -" ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
