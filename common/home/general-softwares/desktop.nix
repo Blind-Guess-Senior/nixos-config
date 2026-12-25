@@ -30,9 +30,9 @@
 
     # Multimedia
     mpv
+    imv # image viewer
     obs-studio
     gimp3
-    flameshot
   ];
 
   # gnome-text-editor always open file in existed window.
