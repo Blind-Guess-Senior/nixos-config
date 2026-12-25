@@ -1,0 +1,10 @@
+workspace "general" {
+    open-on-output "Dell Inc. Dell AW2721D #GrMYMxgwAA9+"
+}
+
+window-rule {
+    match at-startup=true app-id="firefox"
+    open-on-workspace "general"
+    default-column-width { proportion 0.90; }
+}
+

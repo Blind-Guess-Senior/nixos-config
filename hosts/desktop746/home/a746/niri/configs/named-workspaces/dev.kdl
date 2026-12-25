@@ -1,0 +1,8 @@
+workspace "dev" {
+    open-on-output "PNP(TRG) LQ25F165L E760RQ8TQX3A"
+}
+
+window-rule {
+    match at-startup=true app-id="code"
+    open-on-workspace "dev"
+}

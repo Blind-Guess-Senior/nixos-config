@@ -1,0 +1,19 @@
+workspace "game" {
+    open-on-output "PNP(TRG) LQ25F165L E760RQ8TQX3A"
+}
+
+window-rule {
+    match app-id="lutris"
+    open-on-workspace "game"
+}
+
+// Arknights
+window-rule {
+    match app-id="^steam_app_default$" title="^Xel Launcher$"
+    open-on-workspace "game"
+}
+
+window-rule {
+    match app-id="^steam$"
+    open-on-workspace "game"
+}

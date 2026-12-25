@@ -1,5 +1,6 @@
-// Host-specific named workspaces for desktop746.
-// Example:
-// workspace "dev" {
-//     open-on-output "DP-1"
-// }
+include "named-workspaces/dev.kdl"
+include "named-workspaces/game.kdl"
+
+include "named-workspaces/general.kdl"
+include "named-workspaces/misc.kdl"
+
