@@ -1,0 +1,9 @@
+workspace "fullscreen" {
+    open-on-output "PNP(TRG) LQ25F165L E760RQ8TQX3A"
+}
+
+// CS2
+window-rule {
+    match app-id="^cs2$"
+    open-on-workspace "game"
+}

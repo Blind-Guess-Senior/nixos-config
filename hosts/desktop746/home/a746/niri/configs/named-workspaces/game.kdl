@@ -22,4 +22,6 @@ window-rule {
 window-rule {
     match app-id="^steam$"
     open-on-workspace "game"
+
+    default-column-width { proportion 0.7; }
 }
