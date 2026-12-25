@@ -38,4 +38,8 @@
     "a+ /data - - - - g:users:rwX,d:g:users:rwX"
     "a+ /data/* - - - - g:users:rwX,d:g:users:rwX"
   ];
+
+  boot.supportedFilesystems = [
+    "ntfs-3g"
+  ];
 }
