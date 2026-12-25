@@ -12,9 +12,17 @@ let
       intel-media-driver
     ];
     amd = [ ];
-    nvidia = [ ];
+    nvidia = with pkgs; [
+      nvidia-vaapi-driver
+    ];
   };
   gpu = hostinfo.hardware.gpu or null;
+
+  gpuSysPackages = {
+    intel = [ ];
+    amd = [ ];
+    nvidia = [ ];
+  };
 in
 {
   hardware.graphics = {
@@ -24,4 +32,14 @@ in
       gpuPackages.${gpu} or (throw "Unsupported GPU type: ${gpu}")
     );
   };
+
+  environment.systemPackages = lib.mkIf (gpu != null) (
+    with pkgs;
+    [
+      libva-utils
+      vulkan-tools
+      nvtop
+    ]
+    ++ gpuSysPackages.${gpu}
+  );
 }
