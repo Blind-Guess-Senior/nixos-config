@@ -67,6 +67,11 @@
       fsType = "btrfs";
     };
 
+  fileSystems."/data/yi" =
+    { device = "/dev/disk/by-uuid/7a55752d-c1a9-45d3-bf89-a2bc62eee38d";
+      fsType = "btrfs";
+    };
+
   swapDevices =
     [ { device = "/dev/disk/by-uuid/7ee8d0e3-560b-4c0e-82ef-4827eee70f5a"; }
     ];

@@ -25,6 +25,12 @@
       "compress=zstd"
       "nofail"
     ];
+
+    # TOPMORE Taurus 500G SSD
+    "/data/yi".options = [
+      "compress=zstd"
+      "nofail"
+    ];
   };
 
   systemd.tmpfiles.rules = [
