@@ -62,6 +62,11 @@
       fsType = "btrfs";
     };
 
+  fileSystems."/data/gomos" =
+    { device = "/dev/disk/by-uuid/fcdce314-d005-4f86-a529-35cc0bbf204b";
+      fsType = "btrfs";
+    };
+
   swapDevices =
     [ { device = "/dev/disk/by-uuid/7ee8d0e3-560b-4c0e-82ef-4827eee70f5a"; }
     ];

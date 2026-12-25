@@ -19,6 +19,12 @@
       "compress=zstd"
       "nofail"
     ];
+
+    # Gomos GT400 M.2 SSD120GB
+    "/data/gomos".options = [
+      "compress=zstd"
+      "nofail"
+    ];
   };
 
   systemd.tmpfiles.rules = [

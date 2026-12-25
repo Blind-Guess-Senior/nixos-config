@@ -3,18 +3,8 @@
   pkgs,
   ...
 }:
-let
-  firefox-bookmarks-sync = pkgs.writeShellApplication {
-    name = "firefox-bookmarks-sync";
-    runtimeInputs = [ pkgs.python3 ];
-    text = ''
-      exec python3 ${./sync-bookmarks.py} "$@"
-    '';
-  };
-in
-{
-  home.packages = [ firefox-bookmarks-sync ];
 
+{
   programs.firefox = {
     enable = true;
 
