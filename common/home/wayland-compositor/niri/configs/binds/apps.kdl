@@ -8,4 +8,8 @@ binds {
     Mod+V { spawn "ringboard-egui" "toggle"; }
 
     F12 { spawn "ghostty" "+toggle-quick-terminal"; }
+
+    // GPU Screen Recorder replay toggle (focused monitor) & save
+    Mod+F9  allow-inhibiting=false repeat=false { spawn-sh "gsr-replay-toggle \"$(niri msg -j focused-output | jq -r '.name // empty')\""; }
+    Mod+F10 allow-inhibiting=false repeat=false { spawn "gsr-replay-save"; }
 }

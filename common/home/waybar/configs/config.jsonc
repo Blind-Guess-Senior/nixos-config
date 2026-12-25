@@ -15,6 +15,7 @@
         "niri/window"
     ],
     "modules-right": [
+        "custom/gsr",
         "group/hardware",
         "group/system",
         "tray",
@@ -83,6 +84,14 @@
         "exec": "$HOME/.config/waybar/scripts/scroll-mpris.py clock",
         "restart-interval": 3,
         "tooltip": false
+    },
+
+    "custom/gsr": {
+        "exec": "$HOME/.config/waybar/scripts/gsr-status.sh",
+        "return-type": "json",
+        "restart-interval": 3,
+        "on-click": "gsr-replay-save",
+        "on-click-right": "gsr-replay-toggle"
     },
 
     "group/hardware": {

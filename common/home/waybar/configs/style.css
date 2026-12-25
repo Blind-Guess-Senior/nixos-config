@@ -80,6 +80,18 @@ window#waybar {
     padding: 0 8px;
 }
 
+/* 右侧录像状态 */
+#custom-gsr.recording {
+    padding: 0 6px;
+    color: #e06c75;
+    font-weight: bold;
+}
+
+#custom-gsr.stopped {
+    padding: 0;
+    min-width: 0;
+}
+
 /* 右侧硬件监测：暗一档灰阶，无框 */
 #hardware {
     margin-right: 0px;

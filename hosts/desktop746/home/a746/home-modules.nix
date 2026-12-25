@@ -18,11 +18,13 @@
     ../../../../common/home/fcitx5
     ../../../../common/home/firefox
     ../../../../common/home/fish
+    ../../../../common/home/gpu-screen-recorder
     ../../../../common/home/neovim
     ../../../../common/home/vscode
     ../../../../common/home/zoxide
 
     ./git
+    ./gpu-screen-recorder
     ./lutris
     ./niri
     ./sops-nix
