@@ -30,5 +30,10 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
 
+cursor {
+  xcursor-theme "breeze_cursors" // 或 "Breeze_Light" / "Adwaita"
+  xcursor-size 24
+}
+
 // Leave a slot to allow user to edit config without nixos rebuild, and make it user-defined.
 include optional=true "~/.config/niri/config-extend.kdl"
