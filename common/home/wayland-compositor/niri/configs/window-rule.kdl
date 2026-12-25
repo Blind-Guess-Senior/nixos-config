@@ -29,6 +29,12 @@ window-rule {
     default-column-width { proportion 0.5; }
 }
 
+window-rule {
+    match app-id="^org.kde.kcalc$"
+    default-column-width { proportion 0.3; }
+    default-window-height { proportion 0.6; }
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
