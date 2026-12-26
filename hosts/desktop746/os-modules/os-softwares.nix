@@ -2,6 +2,7 @@
 
 {
   environment.systemPackages = with pkgs; [
-    compsize
+    compsize # file size with compression info
+    efibootmgr # boot manager
   ];
 }

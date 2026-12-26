@@ -31,6 +31,21 @@
       "compress=zstd"
       "nofail"
     ];
+
+    # Seagate ST4000VX015-3CU104 4T HDD
+    "/mnt/hao" = {
+      device = "/dev/disk/by-uuid/4ECA5571CA5555F5";
+      fsType = "ntfs-3g";
+      noCheck = true;
+      options = [
+        "uid=1000"
+        "gid=100"
+        "dmask=022"
+        "fmask=133"
+        "windows_names"
+        "nofail"
+      ];
+    };
   };
 
   systemd.tmpfiles.rules = [
