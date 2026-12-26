@@ -1,0 +1,12 @@
+workspace "chores" {
+    open-on-output "PNP(TRG) LQ25F165L E760RQ8TQX3A"
+}
+
+// Netease Music (Open Orpheus)
+window-rule {
+    match app-id="^open-orpheus$"
+    open-on-workspace "chores"
+    
+    default-column-width { proportion 0.7; }
+    default-window-height { proportion 0.80; }
+}

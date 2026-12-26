@@ -1,0 +1,5 @@
+window-rule {
+    match app-id="^org.kde.kleopatra$"
+    default-column-width { proportion 0.5; }
+    default-window-height { proportion 0.6; }
+}
