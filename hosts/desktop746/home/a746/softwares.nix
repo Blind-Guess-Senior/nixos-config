@@ -30,6 +30,8 @@ let
     kdePackages.kleopatra
 
     appimage-run # run appimage apps
+
+    telegram-desktop
   ];
 
   gamePackages = with pkgs; [

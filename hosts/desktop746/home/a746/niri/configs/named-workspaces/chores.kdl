@@ -11,3 +11,11 @@ window-rule {
     default-column-width { proportion 0.7; }
     default-window-height { proportion 0.80; }
 }
+
+// Telegram Desktop
+window-rule {
+    match app-id="^org.telegram.desktop$"
+    open-on-workspace "chores"
+
+    default-window-height { proportion 0.7; }
+}
