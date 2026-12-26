@@ -24,6 +24,10 @@ let
     # calibre
     # transmission_4-qt
     tuxguitar
+
+    kdePackages.kleopatra
+
+    appimage-run # run appimage apps
   ];
 
   gamePackages = with pkgs; [

@@ -11,7 +11,7 @@
     settings = lib.mapAttrsRecursive (_path: value: lib.mkDefault value) {
       user = {
         name = "Blind Guess Senior";
-        email = "Blind-Guess-Senior@outlook.com";
+        email = "Blind-Guess-Senior@blind-guess-senior.cc";
       };
       init = {
         defaultBranch = "main";

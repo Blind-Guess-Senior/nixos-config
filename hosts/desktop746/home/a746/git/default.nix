@@ -8,11 +8,11 @@
       user = {
         name = "Blind Guess Senior";
         email = "Blind-Guess-Senior@blind-guess-senior.cc";
-        # signingkey = "1B440AC3239E6C0BDC2032548B77B7825A272CB8!";
+        signingkey = "CD8720799C78D74E4BA36C2540A0FB26CF0EA21F!";
       };
 
       commit = {
-        # gpgsign = true;
+        gpgsign = true;
       };
       gpg = {
         format = "openpgp";
@@ -23,12 +23,6 @@
 
       credential = {
         helper = "cache --timeout=36000";
-      };
-
-      safe = {
-        directory = [
-          "/etc/nixos"
-        ];
       };
     };
   };
