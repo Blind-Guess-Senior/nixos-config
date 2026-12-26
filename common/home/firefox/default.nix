@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -230,4 +231,24 @@
       };
     };
   };
+
+  # Allow firefox create profiles
+  home.file."${config.programs.firefox.configPath}/profiles.ini".enable = lib.mkForce false;
+  home.activation.initFirefoxProfilesIni = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      ini="${config.home.homeDirectory}/${config.programs.firefox.configPath}/profiles.ini"
+      if [ ! -e "$ini" ]; then
+        mkdir -p "$(dirname "$ini")"
+        cat > "$ini" <<'EOF'
+    [General]
+    StartWithLastProfile=1
+    Version=2
+
+    [Profile0]
+    Default=1
+    IsRelative=1
+    Name=default
+    Path=${config.home.username}
+    EOF
+      fi
+  '';
 }
