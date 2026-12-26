@@ -16,7 +16,9 @@ let
     thunderbird
     libreoffice
     feishu
-    qq
+    (qq.overrideAttrs (old: {
+      buildInputs = (old.buildInputs or [ ]) ++ [ nettle_3 ];
+    })) # temporary fix of 20261226 nettle update issue
     wemeet
   ];
 

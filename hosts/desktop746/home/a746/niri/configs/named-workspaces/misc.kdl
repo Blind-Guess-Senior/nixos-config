@@ -8,13 +8,22 @@ window-rule {
     default-window-height { proportion 0.80; }
 }
 
-spawn-at-startup "clash-verge"
+spawn-at-startup "Throne"
 
 window-rule {
-    match app-id="clash-verge"
+    match app-id="Throne"
     open-on-workspace "misc"
     default-window-height { proportion 0.80; }
 }
+
+// Clash-verge is deleted in nixpkgs
+// spawn-at-startup "clash-verge"
+
+// window-rule {
+//     match app-id="clash-verge"
+//     open-on-workspace "misc"
+//     default-window-height { proportion 0.80; }
+// }
 
 window-rule {
     match app-id="^musicfox$"

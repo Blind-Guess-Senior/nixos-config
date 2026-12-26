@@ -21,7 +21,7 @@
 
     # Per Application
     # ../../../common/os/clamav
-    ../../../common/os/clash-verge
+    # ../../../common/os/clash-verge
     # ../../../common/os/envfs
     ../../../common/os/git
     ../../../common/os/gnupg
@@ -33,6 +33,7 @@
     ../../../common/os/printing
     ../../../common/os/sops-nix
     ../../../common/os/tailscale
+    ../../../common/os/throne
 
     ./bluetooth
     ./cloudflare-ddns
