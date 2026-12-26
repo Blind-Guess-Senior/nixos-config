@@ -5,4 +5,5 @@ include "named-workspaces/fullscreen.kdl"
 
 include "named-workspaces/general.kdl"
 include "named-workspaces/misc.kdl"
+include "named-workspaces/bg.kdl"
 

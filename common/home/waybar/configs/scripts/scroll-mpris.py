@@ -65,6 +65,52 @@ def parse_lrc(raw: str):
                 by_ts[ts][1] = lyric
     return sorted((ts, v[0], v[1]) for ts, v in by_ts.items())
 
+
+ORPHEUS_BUS = b"io.github.yucling.OpenOrpheus"
+ORPHEUS_PATH = b"/io/github/yucling/OpenOrpheus/Lyrics"
+ORPHEUS_IFACE = b"io.github.yucling.OpenOrpheus.Lyrics"
+
+
+def parse_orpheus_lyrics(raw: str):
+    try:
+        data = json.loads(raw)
+    except Exception:
+        return []
+    if not isinstance(data, dict):
+        return []
+
+    def line_text(item):
+        if not isinstance(item, dict):
+            return ""
+        words = item.get("words")
+        if isinstance(words, list):
+            return "".join(str(w.get("text", "")) for w in words if isinstance(w, dict)).strip()
+        return str(item.get("text", "")).strip()
+
+    by_ts = {}
+    for item in data.get("regular") or data.get("per-word") or []:
+        if not isinstance(item, dict) or "start_time" not in item:
+            continue
+        text = line_text(item)
+        if text:
+            by_ts.setdefault(float(item["start_time"]) / 1000.0, [text, ""])
+
+    if not by_ts:
+        return []
+
+    for item in data.get("translate") or data.get("translated") or []:
+        if not isinstance(item, dict) or "start_time" not in item:
+            continue
+        text = line_text(item)
+        if not text:
+            continue
+        ts = float(item["start_time"]) / 1000.0
+        key = ts if ts in by_ts else min(by_ts, key=lambda k: abs(k - ts))
+        if abs(key - ts) <= 0.25 and not by_ts[key][1] and text != by_ts[key][0]:
+            by_ts[key][1] = text
+
+    return sorted((ts, v[0], v[1]) for ts, v in by_ts.items())
+
 OUTPUT = os.environ.get("WAYBAR_OUTPUT_NAME", "default")
 RUNTIME = Path(os.environ["XDG_RUNTIME_DIR"])
 # Waybar passes the output name to exec, but not to click or scroll commands.
@@ -87,9 +133,9 @@ def waybar_library(soname):
     return ffi.CDLL(soname)
 
 
-def position_reader():
+def dbus_readers():
     # playerctl --follow extrapolates position and may reset it on pause.
-    # Read the selected player's actual Position over one session connection.
+    # Read Position and Open Orpheus lyrics over one session connection.
     lib = waybar_library("libsystemd.so.0")
     bus = ffi.c_void_p()
     if lib.sd_bus_open_user(ffi.byref(bus)) < 0:
@@ -100,7 +146,25 @@ def position_reader():
                     ffi.c_char_p, ffi.c_void_p, ffi.c_char, ffi.c_void_p]
     get.restype = ffi.c_int
 
-    def read(player):
+    new_call = lib.sd_bus_message_new_method_call
+    new_call.argtypes = [ffi.c_void_p, ffi.c_void_p, ffi.c_char_p,
+                         ffi.c_char_p, ffi.c_char_p, ffi.c_char_p]
+    new_call.restype = ffi.c_int
+
+    call_bus = lib.sd_bus_call
+    call_bus.argtypes = [ffi.c_void_p, ffi.c_void_p, ffi.c_uint64,
+                         ffi.c_void_p, ffi.c_void_p]
+    call_bus.restype = ffi.c_int
+
+    read_basic = lib.sd_bus_message_read_basic
+    read_basic.argtypes = [ffi.c_void_p, ffi.c_char, ffi.c_void_p]
+    read_basic.restype = ffi.c_int
+
+    unref = lib.sd_bus_message_unref
+    unref.argtypes = [ffi.c_void_p]
+    unref.restype = ffi.c_void_p
+
+    def read_position(player):
         value = ffi.c_int64()
         name = ("org.mpris.MediaPlayer2." + player).encode()
         result = get(bus, name, b"/org/mpris/MediaPlayer2", b"org.mpris.MediaPlayer2.Player",
@@ -109,7 +173,26 @@ def position_reader():
             return max(0, value.value) / 1e6
         return None
 
-    return read
+    def read_orpheus_lyrics():
+        req = ffi.c_void_p()
+        reply = ffi.c_void_p()
+        try:
+            if new_call(bus, ffi.byref(req), ORPHEUS_BUS, ORPHEUS_PATH,
+                        ORPHEUS_IFACE, b"GetLyrics") < 0:
+                return ""
+            if call_bus(bus, req, 0, None, ffi.byref(reply)) < 0:
+                return ""
+            val = ffi.c_char_p()
+            if read_basic(reply, b"s", ffi.byref(val)) < 0 or not val.value:
+                return ""
+            return val.value.decode("utf-8", errors="replace")
+        finally:
+            if reply:
+                unref(reply)
+            if req:
+                unref(req)
+
+    return read_position, read_orpheus_lyrics
 
 
 def records(stream):
@@ -153,11 +236,10 @@ def write_copy_cache(text: str):
         pass
 
 
-def states(stream, channels):
+def states(stream, channels, position):
     def send(name, text):
         os.write(channels[name], (text + "\n").encode())
 
-    position = position_reader()
     last_clock = last_icon = None
     for fields in records(stream):
         if len(fields) != len(FIELDS) or fields[2] == "Stopped" or not fields[5]:
@@ -188,12 +270,12 @@ def states(stream, channels):
             if clock != last_clock:
                 send("clock", clock)
                 last_clock = clock
-            yield (status, seconds or 0, title, artist, album, player), raw
+            yield (status, seconds or 0, title, artist, album, player, instance), raw
             if select.select([stream], [], [], 0)[0]:
                 break
 
 
-def display(updates):
+def display(updates, orpheus_lyrics):
     last_track = None
     last_raw_lrc = ""
     stale_raw_lrc = None
@@ -219,8 +301,8 @@ def display(updates):
             time.sleep(0.5)
             continue
 
-        status, pos_sec, title, artist, album, player = state
-        track = (player, title, artist)
+        status, pos_sec, title, artist, album, player, instance = state
+        track = (instance, title, artist)
 
         if track != last_track:
             last_track = track
@@ -231,7 +313,18 @@ def display(updates):
             tick_cnt = 0
 
         if tick_cnt % LRC_REFRESH_TICKS == 0:
-            if raw != stale_raw_lrc and raw != last_raw_lrc:
+            use_orpheus = not raw.strip() and (
+                "orpheus" in instance.lower() or "orpheus" in player.lower()
+            )
+            if use_orpheus:
+                if not lrc_lines:
+                    src_raw = orpheus_lyrics()
+                    if src_raw and src_raw != stale_raw_lrc and src_raw != last_raw_lrc:
+                        stale_raw_lrc = None
+                        last_raw_lrc = src_raw
+                        lrc_lines = parse_orpheus_lyrics(src_raw)
+                        offset = 0
+            elif raw != stale_raw_lrc and raw != last_raw_lrc:
                 stale_raw_lrc = None
                 last_raw_lrc = raw
                 lrc_lines = parse_lrc(raw) if raw.strip() else []
@@ -312,11 +405,12 @@ if __name__ == "__main__":
             os.execlp("playerctl", "playerctl", "--player", player, command)
     else:
         channels = {name: os.open(channel(name), os.O_RDWR | os.O_NONBLOCK) for name in labels}
+        position, orpheus_lyrics = dbus_readers()
         with subprocess.Popen(["playerctl", "--follow", "metadata", "--format", FORMAT],
                               stdout=subprocess.PIPE) as proc:
             signal.signal(signal.SIGTERM, lambda *_: proc.terminate())
             try:
-                display(states(proc.stdout, channels))
+                display(states(proc.stdout, channels, position), orpheus_lyrics)
             finally:
                 proc.terminate()
                 for fd in channels.values():

@@ -1,0 +1,16 @@
+workspace "bg" {
+    open-on-output "Dell Inc. Dell AW2721D #GrMYMxgwAA9+"
+}
+
+// Keep Open Orpheus Lyrics alive off active workspaces so D-Bus lyrics stay updated.
+window-rule {
+    match app-id="^open-orpheus$" title="^Open Orpheus Lyrics$"
+    open-on-workspace "bg"
+
+    open-floating true
+    open-focused false
+    opacity 0.0
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+}
