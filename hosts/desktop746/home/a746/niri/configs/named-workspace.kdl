@@ -1,7 +1,7 @@
 include "named-workspaces/dev.kdl"
-include "named-workspaces/chores.kdl"
 include "named-workspaces/game.kdl"
 include "named-workspaces/fullscreen.kdl"
+include "named-workspaces/chores.kdl"
 
 include "named-workspaces/general.kdl"
 include "named-workspaces/misc.kdl"
