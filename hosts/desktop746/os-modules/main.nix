@@ -41,6 +41,7 @@
     ./fonts
     ./network
     ./openrazer
+    ./tablet
   ];
 
   programs.gamemode.enable = true;

@@ -28,6 +28,7 @@
     ./lutris
     ./niri
     ./sops-nix
+    ./tablet
     ./voice-input
   ];
 }

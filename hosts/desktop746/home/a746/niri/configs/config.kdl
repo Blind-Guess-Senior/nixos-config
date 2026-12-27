@@ -2,6 +2,7 @@
 
 include "/etc/nixos/common/home/wayland-compositor/niri/configs/config.kdl"
 
+include "binds.kdl"
 include "output.kdl"
 include "named-workspace.kdl"
 include "window-rule.kdl"
