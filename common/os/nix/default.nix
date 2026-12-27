@@ -46,6 +46,7 @@
 
   boot.kernelParams = [
     "zswap.enabled=1"
+    "zswap.shrinker_enabled=1"
   ];
 
   sops.secrets."nix_access_tokens_github" = {
