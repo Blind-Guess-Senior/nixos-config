@@ -62,6 +62,11 @@
           installation_mode = "force_installed";
           private_browsing = true;
         };
+        # Auto Tab Discard
+        "{c2c003ee-bd69-42a2-b0e9-6f34222cb046}" = {
+          installation_mode = "force_installed";
+          private_browsing = true;
+        };
       };
     };
 
