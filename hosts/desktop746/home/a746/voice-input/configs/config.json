@@ -1,0 +1,58 @@
+{
+  "version": ">=2.5.0",
+  "registry": {
+    "base_urls": [
+      "https://raw.githubusercontent.com/fcitx5-vinput/vinput-registry/main",
+      "https://gh-proxy.com/https://raw.githubusercontent.com/fcitx5-vinput/vinput-registry/main",
+      "https://ghfast.top/https://raw.githubusercontent.com/fcitx5-vinput/vinput-registry/main"
+    ]
+  },
+  "global": {
+    "capture_device": "default",
+    "duck_output_while_recording": false,
+    "duck_output_volume": 0.25
+  },
+  "asr": {
+    "active_provider": "qwen3-asr-local",
+    "normalize_audio": true,
+    "input_gain": 1.0,
+    "vad": {
+      "enabled": false,
+      "threshold": 0.35,
+      "min_speech_duration": 0.1,
+      "min_silence_duration": 1.2,
+      "speech_pad_ms": 500
+    },
+    "providers": [
+      {
+        "id": "qwen3-asr-local",
+        "type": "command",
+        "command": "python3",
+        "args": [
+          "/home/a746/.config/vinput/providers/openai_batch.py"
+        ],
+        "env": {
+          "VINPUT_ASR_BASE_URL": "http://127.0.0.1:18080/v1",
+          "VINPUT_ASR_API_KEY": "local",
+          "VINPUT_ASR_MODEL": "Qwen3-ASR"
+        },
+        "timeout_ms": 30000
+      }
+    ]
+  },
+  "llm": {
+    "providers": [],
+    "adapters": []
+  },
+  "scenes": {
+    "active_scene": "__raw__",
+    "definitions": [
+      {
+        "id": "__raw__",
+        "label": "__label_raw__",
+        "count": 0,
+        "raw_prev": true
+      }
+    ]
+  }
+}
