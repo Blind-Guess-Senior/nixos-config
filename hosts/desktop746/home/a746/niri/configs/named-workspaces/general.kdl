@@ -5,6 +5,6 @@ workspace "general" {
 window-rule {
     match at-startup=true app-id="firefox"
     open-on-workspace "general"
-    default-column-width { proportion 0.90; }
+    default-column-width { proportion 1.0; }
 }
 
