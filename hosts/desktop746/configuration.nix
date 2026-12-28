@@ -24,6 +24,9 @@ in
   # Default kernel is recommended with NVIDIA stable drivers.
   # Switch to pkgs.linuxPackages_latest if you prefer the latest kernel.
   boot.kernelPackages = pkgs.linuxPackages;
+  boot.kernelParams = [
+    "usbcore.quirks=057e:2009:i" # Fix Flydigi Game Conrtoller issue.
+  ];
 
   networking.hostName = "desktop746"; # Define your hostname.
 
