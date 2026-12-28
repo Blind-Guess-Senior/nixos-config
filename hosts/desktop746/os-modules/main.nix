@@ -22,11 +22,11 @@
     # Per Application
     # ../../../common/os/clamav
     # ../../../common/os/clash-verge
-    # ../../../common/os/envfs
+    ../../../common/os/envfs
     ../../../common/os/git
     ../../../common/os/gnupg
     ../../../common/os/gpu-screen-recorder
-    # ../../../common/os/kmscon
+    ../../../common/os/kmscon
     ../../../common/os/oo7
     ../../../common/os/openssh
     ../../../common/os/pipewire
