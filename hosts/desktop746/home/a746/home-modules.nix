@@ -17,6 +17,7 @@
     ../../../../common/home/direnv
     ../../../../common/home/fcitx5
     ../../../../common/home/firefox
+    ../../../../common/home/fonts
     ../../../../common/home/gpu-screen-recorder
     ../../../../common/home/neovim
     ../../../../common/home/vscode
