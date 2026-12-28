@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import errno
 import json
 import os
 import re
@@ -133,14 +134,41 @@ def waybar_library(soname):
     return ffi.CDLL(soname)
 
 
+TRANSPORT_ERRS = frozenset((
+    -errno.ECONNRESET,
+    -errno.ENOTCONN,
+    -errno.EPIPE,
+    -errno.ESHUTDOWN,
+    -errno.EBADF,
+))
+
+
 def dbus_readers():
     # playerctl --follow extrapolates position and may reset it on pause.
-    # Read Position and Open Orpheus lyrics over one session connection.
+    # Open the session bus lazily on first use (avoiding idle auth timeout) and
+    # reconnect automatically if the bus drops or fails before becoming ready.
     lib = waybar_library("libsystemd.so.0")
-    bus = ffi.c_void_p()
-    if lib.sd_bus_open_user(ffi.byref(bus)) < 0:
-        raise RuntimeError("Cannot connect to session bus")
-    lib.sd_bus_set_method_call_timeout(bus, ffi.c_uint64(250000))
+
+    open_user = lib.sd_bus_open_user
+    open_user.argtypes = [ffi.c_void_p]
+    open_user.restype = ffi.c_int
+
+    set_timeout = lib.sd_bus_set_method_call_timeout
+    set_timeout.argtypes = [ffi.c_void_p, ffi.c_uint64]
+    set_timeout.restype = ffi.c_int
+
+    is_open = lib.sd_bus_is_open
+    is_open.argtypes = [ffi.c_void_p]
+    is_open.restype = ffi.c_int
+
+    is_ready = lib.sd_bus_is_ready
+    is_ready.argtypes = [ffi.c_void_p]
+    is_ready.restype = ffi.c_int
+
+    close_bus = lib.sd_bus_flush_close_unref
+    close_bus.argtypes = [ffi.c_void_p]
+    close_bus.restype = ffi.c_void_p
+
     get = lib.sd_bus_get_property_trivial
     get.argtypes = [ffi.c_void_p, ffi.c_char_p, ffi.c_char_p, ffi.c_char_p,
                     ffi.c_char_p, ffi.c_void_p, ffi.c_char, ffi.c_void_p]
@@ -164,33 +192,77 @@ def dbus_readers():
     unref.argtypes = [ffi.c_void_p]
     unref.restype = ffi.c_void_p
 
+    bus = ffi.c_void_p()
+
+    def drop_bus():
+        nonlocal bus
+        if bus:
+            close_bus(bus)
+            bus = ffi.c_void_p()
+
+    def ensure_bus():
+        nonlocal bus
+        if bus and is_open(bus) > 0:
+            return bus
+        drop_bus()
+        new_bus = ffi.c_void_p()
+        if open_user(ffi.byref(new_bus)) < 0:
+            return None
+        set_timeout(new_bus, ffi.c_uint64(250000))
+        bus = new_bus
+        return bus
+
+    def check_health(result):
+        if result in TRANSPORT_ERRS or (bus and (is_open(bus) <= 0 or is_ready(bus) <= 0)):
+            drop_bus()
+            return False
+        return True
+
     def read_position(player):
-        value = ffi.c_int64()
         name = ("org.mpris.MediaPlayer2." + player).encode()
-        result = get(bus, name, b"/org/mpris/MediaPlayer2", b"org.mpris.MediaPlayer2.Player",
-                     b"Position", None, b"x", ffi.byref(value))
-        if result >= 0:
-            return max(0, value.value) / 1e6
+        value = ffi.c_int64()
+        for _ in range(2):
+            conn = ensure_bus()
+            if not conn:
+                return None
+            result = get(conn, name, b"/org/mpris/MediaPlayer2",
+                         b"org.mpris.MediaPlayer2.Player",
+                         b"Position", None, b"x", ffi.byref(value))
+            if result >= 0:
+                return max(0, value.value) / 1e6
+            if check_health(result):
+                return None
         return None
 
     def read_orpheus_lyrics():
-        req = ffi.c_void_p()
-        reply = ffi.c_void_p()
-        try:
-            if new_call(bus, ffi.byref(req), ORPHEUS_BUS, ORPHEUS_PATH,
-                        ORPHEUS_IFACE, b"GetLyrics") < 0:
+        for _ in range(2):
+            conn = ensure_bus()
+            if not conn:
                 return ""
-            if call_bus(bus, req, 0, None, ffi.byref(reply)) < 0:
-                return ""
-            val = ffi.c_char_p()
-            if read_basic(reply, b"s", ffi.byref(val)) < 0 or not val.value:
-                return ""
-            return val.value.decode("utf-8", errors="replace")
-        finally:
-            if reply:
-                unref(reply)
-            if req:
-                unref(req)
+            req = ffi.c_void_p()
+            reply = ffi.c_void_p()
+            try:
+                r = new_call(conn, ffi.byref(req), ORPHEUS_BUS, ORPHEUS_PATH,
+                             ORPHEUS_IFACE, b"GetLyrics")
+                if r < 0:
+                    if check_health(r):
+                        return ""
+                    continue
+                r = call_bus(conn, req, 0, None, ffi.byref(reply))
+                if r < 0:
+                    if check_health(r):
+                        return ""
+                    continue
+                val = ffi.c_char_p()
+                if read_basic(reply, b"s", ffi.byref(val)) < 0 or not val.value:
+                    return ""
+                return val.value.decode("utf-8", errors="replace")
+            finally:
+                if reply:
+                    unref(reply)
+                if req:
+                    unref(req)
+        return ""
 
     return read_position, read_orpheus_lyrics
 
