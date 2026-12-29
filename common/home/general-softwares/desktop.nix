@@ -31,7 +31,6 @@
     # Multimedia
     mpv
     imv # image viewer
-    obs-studio
     gimp3
   ];
 

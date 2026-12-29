@@ -29,6 +29,7 @@
     ./gpu-screen-recorder
     ./lutris
     ./niri
+    ./obs
     ./sops-nix
     ./tablet
     ./voice-input

@@ -14,6 +14,7 @@
 
   services.network-manager-applet.enable = true;
   services.hyprpolkitagent.enable = true;
+  services.xembed-sni-proxy.enable = true; # xembed compatibility for display X11 system tray to sni which used in wayland.
 
   programs.fuzzel = {
     enable = true;
