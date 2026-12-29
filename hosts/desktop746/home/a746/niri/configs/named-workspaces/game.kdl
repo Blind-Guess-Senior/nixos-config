@@ -17,7 +17,9 @@ window-rule {
 window-rule {
     match app-id="^steam_app_default$" title="^白银之城$"
     open-on-workspace "game"
+    open-floating false
 }
+
 
 window-rule {
     match app-id="^steam$"

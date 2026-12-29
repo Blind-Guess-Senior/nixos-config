@@ -8,3 +8,10 @@ window-rule {
     open-on-workspace "fullscreen"
     open-fullscreen true
 }
+
+// Silver Palace
+window-rule {
+    match app-id="^steam_app_default$" title="^SilverPalace  $"
+    open-on-workspace "fullscreen"
+    open-fullscreen true
+}

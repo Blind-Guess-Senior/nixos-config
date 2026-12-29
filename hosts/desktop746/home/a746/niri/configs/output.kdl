@@ -3,7 +3,7 @@
 
 output "Dell Inc. Dell AW2721D #GrMYMxgwAA9+" {
     mode "2560x1440@239.970"
-    scale 1.2
+    scale 1.20
     transform "normal"
     position x=0 y=0
 }

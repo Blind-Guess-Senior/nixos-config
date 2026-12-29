@@ -25,11 +25,14 @@
 
     ./fish
     ./git
+    ./godot
     ./gpu-screen-recorder
     ./lutris
     ./niri
     ./sops-nix
     ./tablet
     ./voice-input
+
+    ./dev-envs
   ];
 }
