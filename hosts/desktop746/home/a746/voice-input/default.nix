@@ -20,6 +20,18 @@ let
     runtimeInputs = [ pkgs.coreutils ];
     text = ''
       cache_root="$HOME/.cache/huggingface/hub/models--ggml-org--Qwen3-ASR-1.7B-GGUF"
+      common_args=(
+        -ngl 99
+        -np 1
+        -c 16384
+        -fa on
+        -ctk q8_0
+        -ctv q8_0
+        --sleep-idle-seconds 300
+        --host 127.0.0.1
+        --port 18080
+      )
+
       if [ -f "$cache_root/refs/main" ]; then
         rev="$(cat "$cache_root/refs/main")"
         snap="$cache_root/snapshots/$rev"
@@ -27,70 +39,38 @@ let
           exec "${llamaCppVulkan}/bin/llama-server" \
             -m "$snap/Qwen3-ASR-1.7B-Q8_0.gguf" \
             --mmproj "$snap/mmproj-Qwen3-ASR-1.7B-Q8_0.gguf" \
-            -ngl 99 \
-            -np 1 \
-            -c 2048 \
-            --sleep-idle-seconds 300 \
-            --host 127.0.0.1 \
-            --port 18080
+            "''${common_args[@]}"
         fi
       fi
 
       exec "${llamaCppVulkan}/bin/llama-server" \
         -hf ggml-org/Qwen3-ASR-1.7B-GGUF:Q8_0 \
-        -ngl 99 \
-        -np 1 \
-        -c 2048 \
-        --sleep-idle-seconds 300 \
-        --host 127.0.0.1 \
-        --port 18080
+        "''${common_args[@]}"
     '';
   };
 
-  voiceCtl = pkgs.writeShellApplication {
-    name = "voice-ctl";
-    runtimeInputs = [ pkgs.systemd ];
-    text = ''
-      action="''${1:-status}"
-      case "$action" in
-        on|start)
-          systemctl --user start qwen3-asr-server.service vinput-daemon.service
-          echo "Voice input: ON"
-          ;;
-        off|stop)
-          systemctl --user stop vinput-daemon.service qwen3-asr-server.service
-          echo "Voice input: OFF (VRAM released)"
-          ;;
-        toggle)
-          if systemctl --user is-active --quiet qwen3-asr-server.service; then
-            exec "$0" off
-          else
-            exec "$0" on
-          fi
-          ;;
-        status)
-          systemctl --user status --no-pager qwen3-asr-server.service vinput-daemon.service || true
-          ;;
-        *)
-          echo "Usage: voice-ctl {on|off|toggle|status}" >&2
-          exit 2
-          ;;
-      esac
+  vinputCtl = pkgs.stdenvNoCC.mkDerivation {
+    name = "vinputctl";
+    dontUnpack = true;
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    installPhase = ''
+      install -Dm755 ${./scripts/vinputctl.py} $out/libexec/vinputctl.py
+      makeWrapper ${lib.getExe pkgs.python3} $out/bin/vinputctl \
+        --add-flags "$out/libexec/vinputctl.py" \
+        --prefix PATH : ${
+          lib.makeBinPath [
+            pkgs.systemd
+            pkgs.wl-clipboard
+          ]
+        }
     '';
   };
 in
 {
   home.packages = [
     pkgs.fcitx5-vinput-lite
-    voiceCtl
+    vinputCtl
   ];
-
-  programs.fish.shellAliases = {
-    "voiceon" = "voice-ctl on";
-    "voiceoff" = "voice-ctl off";
-    "voicetoggle" = "voice-ctl toggle";
-    "voicestatus" = "voice-ctl status";
-  };
 
   i18n.inputMethod.fcitx5 = {
     addons = [
@@ -103,7 +83,7 @@ in
       };
       sections = {
         TriggerKey = {
-          "0" = "Control+Alt+Shift+space";
+          "0" = "Alt+Shift+space";
         };
       };
     };

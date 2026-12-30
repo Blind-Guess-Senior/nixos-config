@@ -36,7 +36,7 @@
           "VINPUT_ASR_API_KEY": "local",
           "VINPUT_ASR_MODEL": "Qwen3-ASR"
         },
-        "timeout_ms": 30000
+        "timeout_ms": 60000
       }
     ]
   },
