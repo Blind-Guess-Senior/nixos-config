@@ -1,0 +1,7 @@
+binds {
+    Mod+Shift+W { set-dynamic-cast-window; }
+
+    Mod+Shift+M { set-dynamic-cast-monitor; }
+
+    Mod+Shift+C { clear-dynamic-cast-target; }
+}

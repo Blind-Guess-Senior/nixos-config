@@ -1,1 +1,2 @@
 include "binds/XF86.kdl"
+include "binds/screen-cast.kdl"
