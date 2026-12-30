@@ -44,6 +44,7 @@
         "${kdePackages.plasma-integration}/${qt6.qtbase.qtPluginPrefix}"
       ];
     })) # Dolphin losses icons
+    kdePackages.ffmpegthumbs # For Dolphin display video thumbnails
     kdePackages.filelight # disk usage
     kdePackages.konsole # for dolphin
     alacritty # Shell
