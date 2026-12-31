@@ -20,6 +20,7 @@
       core = {
         editor = "nvim";
         autocrlf = "input";
+        quotepath = "false";
       };
 
       alias = {
