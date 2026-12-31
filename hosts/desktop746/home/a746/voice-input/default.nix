@@ -55,6 +55,7 @@ let
     nativeBuildInputs = [ pkgs.makeWrapper ];
     installPhase = ''
       install -Dm755 ${./scripts/vinputctl.py} $out/libexec/vinputctl.py
+      install -Dm644 ${./completions/vinputctl.fish} $out/share/fish/vendor_completions.d/vinputctl.fish
       makeWrapper ${lib.getExe pkgs.python3} $out/bin/vinputctl \
         --add-flags "$out/libexec/vinputctl.py" \
         --prefix PATH : ${
@@ -122,6 +123,7 @@ in
         "pipewire-pulse.service"
         "qwen3-asr-server.service"
       ];
+      Wants = [ "qwen3-asr-server.service" ];
     };
     Service = {
       Type = "dbus";
