@@ -8,4 +8,6 @@
       "bootwindows" = "sudo efibootmgr -n 0001";
     };
   };
+
+  # TODO: generate empty unmanaged ~/.gitconfig
 }

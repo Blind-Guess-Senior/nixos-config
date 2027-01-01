@@ -41,7 +41,9 @@
     ./fonts
     ./network
     ./openrazer
+    ./steam
     ./tablet
+    ./throne
   ];
 
   programs.gamemode.enable = true;

@@ -18,5 +18,5 @@
   };
 
   environment.etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json".source =
-    ./50-limit-free-buffer-pool-in-wayland-compositors.json;
+    ./50-limit-free-buffer-pool-in-wayland-compositors.json; # fix niri's vram issue when using nvidia graphics.
 }

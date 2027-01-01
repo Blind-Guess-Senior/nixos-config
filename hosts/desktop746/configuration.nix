@@ -35,8 +35,6 @@ in
 
   programs.fish.enable = true;
 
-  programs.steam.enable = true;
-
   # Enable docker
   virtualisation.docker.enable = true;
 
