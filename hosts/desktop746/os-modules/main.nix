@@ -19,9 +19,7 @@
     ../../../common/os/general-softwares/networking.nix
     ../../../common/os/general-softwares/desktop.nix
 
-    # Per Application
-    # ../../../common/os/clamav
-    # ../../../common/os/clash-verge
+    # Per Application / Services
     ../../../common/os/envfs
     ../../../common/os/git
     ../../../common/os/gnupg
@@ -34,6 +32,7 @@
     ../../../common/os/sops-nix
     ../../../common/os/tailscale
     ../../../common/os/throne
+    ../../../common/os/uinput
 
     ./bluetooth
     ./cloudflare-ddns

@@ -24,6 +24,10 @@ let
     xournalpp
   ];
 
+  servicePackages = with pkgs; [
+    antimicrox
+  ];
+
   dailyPackages = with pkgs; [
     # calibre
     # transmission_4-qt
@@ -41,5 +45,6 @@ let
   ];
 in
 {
-  home.packages = developPackages ++ officePackages ++ dailyPackages ++ gamePackages;
+  home.packages =
+    developPackages ++ officePackages ++ servicePackages ++ dailyPackages ++ gamePackages;
 }

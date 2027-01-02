@@ -51,6 +51,7 @@ in
         "audio"
         "openrazer"
         "media"
+        "uinput"
       ];
       packages = with pkgs; [
       ];
